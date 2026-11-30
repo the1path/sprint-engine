@@ -62,10 +62,15 @@ The merged SE-031.4.1 installer fix addresses fresh WP 6.0/MySQL 8 activation
 through metadata-driven owned SQL and strict live schema verification.
 SE-031.4 verified repeat installation, migration, permissions, retention and
 registration on the pinned candidate, including current and floor MariaDB and
-targeted MySQL. The consolidated run also found a fresh native sign-in failure
-after signup with an apostrophe or backslash in the password. Review that
-finding separately before sign-off. Hosting and owner acceptance remain open. [Installer fix](validation/se-031-4-1-installer-compatibility.md),
-[consolidated Core validation](validation/se-031-4-final-technical-acceptance.md).
+targeted MySQL. The consolidated run found that fresh native browser login
+rejected some passwords accepted by embedded signup. SE-031.4.2 uses the exact
+WordPress login representation for new account insertion, verification and
+automatic sign-in. Both the literal and native representations must fit 4,096
+bytes. Use native password recovery for affected accounts from older candidates.
+Integrated, hosting and owner acceptance remain open.
+[Installer fix](validation/se-031-4-1-installer-compatibility.md),
+[consolidated Core validation](validation/se-031-4-final-technical-acceptance.md),
+[focused password validation](validation/se-031-4-2-password-compatibility.md).
 
 ### Optional Tutorial Sprint (SE-030, unreleased)
 
@@ -879,6 +884,12 @@ These tests are separate from the general regression
 command, like tutorial lifecycle tests. The committed browser test and guarded
 fixtures are documented in SE-031.3 validation. Neither tests nor fixture flags
 belong in the runtime package or an ordinary site.
+
+Run the focused password browser journey with
+`node tests/browser/participant-registration-passwords.cjs` using the guarded
+registration harness. The password matrix covers fresh native browser login
+after logout and native web password recovery. The validation record documents
+the optional WooCommerce and Pro modes and their fixtures.
 
 `composer test:installer` separately runs the SE-031.4.1 native MySQL/MariaDB
 schema/negative/concurrency tests against an activated, marked disposable site.

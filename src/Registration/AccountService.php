@@ -52,7 +52,7 @@ final class AccountService {
 	/**
 	 * Reserve once, honour native validation, insert a fixed new-user structure.
 	 *
-	 * @param array    $values Validated fields (password remains request-local).
+	 * @param array    $values Validated fields (request-local native login password from Input).
 	 * @param string   $token Verified submission.
 	 * @param string   $browser Verified browser secret.
 	 * @param string   $peer Actual peer address.

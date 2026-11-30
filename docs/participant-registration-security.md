@@ -40,6 +40,13 @@ Sprint Engine cannot certify or replace that system. See the full
    New generated logins derive from names, never email, and can appear in native
    WordPress public author URLs. They are not secrets. Review author-archive
    exposure under your own privacy policy; existing identities are not renamed.
+   Include quotes and backslashes in a synthetic signup password. Sign out and
+   test fresh WordPress login and WooCommerce My Account where applicable. The
+   4,096-byte limit applies to both the literal and WordPress login forms of the
+   password. An affected account from an earlier pre-release build can use
+   **Forgotten your password?** and choose a new password through native
+   recovery. This retains its access and Sprint records.
+   [Password validation](validation/se-031-4-2-password-compatibility.md).
 5. **Exclude application pages from shared caches.** Runner forms, POST/errors,
    native login/MFA and authenticated pages must honour private/no-store/noindex.
    Never cache or log form bodies/cookies/passwords. Test guest/member separation

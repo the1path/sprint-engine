@@ -14,11 +14,13 @@ final class Input {
 
 	const FIELDS = array( 'sprint_engine_action', 'sprint_engine_registration_token', 'first_name', 'last_name', 'email', 'password' );
 
+	private const MAX_PASSWORD_BYTES = 4096;
+
 	/**
 	 * Validate an unslashed fixed-field request. Never forward the raw request array.
 	 *
 	 * @param array $input Submitted scalar values.
-	 * @return array Normalised values plus safe field errors.
+	 * @return array Validated values (password in native login representation) and safe field errors.
 	 */
 	public static function validate( $input ) {
 		$values = array(
@@ -35,10 +37,16 @@ final class Input {
 			}
 			$value = $input[ $field ];
 			if ( 'password' === $field ) {
-				if ( strlen( $value ) > 4096 || trim( $value ) !== $value || preg_match( '/[\x00-\x1f\x7f]/', $value ) || 1 !== preg_match( '//u', $value ) || preg_match_all( '/./us', $value ) < 12 ) {
+				if ( strlen( $value ) > self::MAX_PASSWORD_BYTES || trim( $value ) !== $value || preg_match( '/[\x00-\x1f\x7f]/', $value ) || 1 !== preg_match( '//u', $value ) || preg_match_all( '/./us', $value ) < 12 ) {
 					$errors[ $field ] = __( 'Use at least 12 characters, without leading/trailing spaces or control characters. The maximum is 4,096 bytes.', 'sprint-engine' );
+					continue;
+				}
+				// Native browser login and reset consume WordPress's slashed POST password.
+				$native_password = wp_slash( $value );
+				if ( strlen( $native_password ) > self::MAX_PASSWORD_BYTES ) {
+					$errors[ $field ] = __( 'Use a shorter password. WordPress needs extra space for quotes and backslashes.', 'sprint-engine' );
 				} else {
-					$values[ $field ] = $value;
+					$values[ $field ] = $native_password;
 				}
 				continue;
 			}
