@@ -1,0 +1,263 @@
+{
+  "ticket": "SE-032 / #34",
+  "date": "2026-11-30",
+  "base": "7a67f8b7fe7c3195b628ad1c078087bf1a5a27e0",
+  "branch": "codex/se-032-settings-organisation",
+  "status": "Unreleased; draft PR and owner review",
+  "environment": {
+    "current": {
+      "wordpress": "7.1.5",
+      "php": "8.3.36",
+      "mariadb": "10.11.11"
+    },
+    "floor": {
+      "wordpress": "6.0",
+      "php": "8.0.30",
+      "mariadb": "10.11.11"
+    },
+    "mysql": {
+      "wordpress": "7.1.5",
+      "php": "8.3.36",
+      "mysql": "8.0.45"
+    },
+    "browser": "Chrome 158.0.8127.37",
+    "playwright": "1.62.1",
+    "node": "24.22.3"
+  },
+  "core": {
+    "current": {
+      "foundation": 46,
+      "authoring": 118,
+      "structure": 110,
+      "progress": 145,
+      "migration": 43,
+      "attempts": 51,
+      "mid-sprint-restart": 53,
+      "step-change-recovery": 145,
+      "attempt-history": 82,
+      "runner": 305,
+      "dashboard": 149,
+      "runner-admin": 53,
+      "rest": 163,
+      "branding": 82,
+      "settings": 41,
+      "polish": 78,
+      "validation": 132,
+      "prefixing": 36,
+      "tutorial": 164,
+      "participant-access": 289
+    },
+    "floor": {
+      "foundation": 46,
+      "authoring": 118,
+      "structure": 110,
+      "progress": 145,
+      "migration": 43,
+      "attempts": 51,
+      "mid-sprint-restart": 53,
+      "step-change-recovery": 145,
+      "attempt-history": 82,
+      "runner": 305,
+      "dashboard": 149,
+      "runner-admin": 53,
+      "rest": 163,
+      "branding": 81,
+      "settings": 41,
+      "polish": 78,
+      "validation": 132,
+      "prefixing": 36,
+      "tutorial": 164,
+      "participant-access": 289
+    }
+  },
+  "registration": {
+    "current": [
+      {
+        "suite": "participant-registration",
+        "exit": 0,
+        "checks": 267
+      },
+      {
+        "suite": "participant-registration-storage",
+        "exit": 0,
+        "checks": 4
+      },
+      {
+        "suite": "participant-registration-database",
+        "exit": 0,
+        "checks": 48
+      },
+      {
+        "suite": "participant-registration-usernames",
+        "exit": 0,
+        "checks": 33
+      }
+    ],
+    "floor": [
+      {
+        "suite": "participant-registration",
+        "exit": 0,
+        "checks": 267
+      },
+      {
+        "suite": "participant-registration-storage",
+        "exit": 0,
+        "checks": 4
+      },
+      {
+        "suite": "participant-registration-database",
+        "exit": 0,
+        "checks": 48
+      },
+      {
+        "suite": "participant-registration-usernames",
+        "exit": 0,
+        "checks": 33
+      }
+    ],
+    "mysql": [
+      {
+        "suite": "participant-registration",
+        "exit": 0,
+        "checks": 267
+      },
+      {
+        "suite": "participant-registration-storage",
+        "exit": 0,
+        "checks": 4
+      },
+      {
+        "suite": "participant-registration-database",
+        "exit": 0,
+        "checks": 48
+      },
+      {
+        "suite": "participant-registration-usernames",
+        "exit": 0,
+        "checks": 33
+      }
+    ]
+  },
+  "focused_browser": {
+    "current": {
+      "settings": 77,
+      "registration": 99,
+      "boundaries": 11,
+      "accessibility": 6,
+      "polish": 22,
+      "adapter": 10,
+      "commerce": 15,
+      "participant_access": 39,
+      "branding": "passed incl. retained snapshots",
+      "typography": "passed incl. retained snapshots",
+      "tutorial": "passed Chromium six-Step journey"
+    },
+    "floor": {
+      "settings": 77,
+      "registration": 99,
+      "boundaries": 11,
+      "accessibility": 6,
+      "polish": 22,
+      "participant_access": 39,
+      "branding": "passed incl. retained snapshots",
+      "typography": "passed incl. retained snapshots",
+      "tutorial": "passed Chromium six-Step journey"
+    },
+    "mysql": {
+      "settings": 77,
+      "registration": 99,
+      "boundaries": 11,
+      "accessibility": 6,
+      "polish": 22,
+      "adapter": 10,
+      "commerce": 15
+    }
+  },
+  "fresh_zip": {
+    "runtime_files": 95,
+    "floor": [
+      {
+        "suite": "foundation",
+        "exit": 0,
+        "checks": 46
+      },
+      {
+        "suite": "settings",
+        "exit": 0,
+        "checks": 41
+      },
+      {
+        "suite": "participant-registration",
+        "exit": 0,
+        "checks": 267
+      },
+      {
+        "suite": "participant-registration-database",
+        "exit": 0,
+        "checks": 48
+      },
+      {
+        "suite": "participant-registration-usernames",
+        "exit": 0,
+        "checks": 33
+      }
+    ],
+    "current_mysql": [
+      {
+        "suite": "foundation",
+        "exit": 0,
+        "checks": 46
+      },
+      {
+        "suite": "settings",
+        "exit": 0,
+        "checks": 41
+      },
+      {
+        "suite": "participant-registration",
+        "exit": 0,
+        "checks": 267
+      },
+      {
+        "suite": "participant-registration-database",
+        "exit": 0,
+        "checks": 48
+      },
+      {
+        "suite": "participant-registration-usernames",
+        "exit": 0,
+        "checks": 33
+      }
+    ]
+  },
+  "static": {
+    "phpcs": "pass",
+    "php_lint_8_0_and_8_3": "pass",
+    "js_tests": 43,
+    "asset_checks": 19,
+    "release_checks": 48,
+    "package": "95 source-identical runtime files; no extras",
+    "php_lint_files_per_version": 104,
+    "js_syntax_scripts": 34
+  },
+  "owner_report": {
+    "se_031_3_1": "Accepted: duplicate usernames, layout, creation/authentication/return, admin confirmation",
+    "verification_observation": "One intermittent error after reportedly about 15 minutes in incognito on Coming Soon/bypass staging; refresh/resubmit succeeded; cause unconfirmed; SE-031.4 retest"
+  },
+  "not_run": [
+    "WordPress 7.2 compatibility and separate release preparation",
+    "Production host/CDN/cache/TLS/mail/security/commerce acceptance and aged-form owner retest",
+    "Full Pro History/Journey/protected-resource suites and fresh WP 6.0/MySQL 8 activation investigation",
+    "Other browsers, actual translated RTL locales, physical assistive technology and password-manager products"
+  ],
+  "known_release_gates": [
+    "Pro History retention/table-definition assertion",
+    "Floor Journey native autosave",
+    "Fresh WP 6.0/MySQL 8 dbDelta display-width activation refusal"
+  ],
+  "harness_notes": [
+    "One current Runner HTTP timeout; clean rerun passed all 305 without product changes",
+    "Legacy no-classifier Pro suite attempted with installed current adapter and failed its old fixture precondition; not counted as a pass; current adapter checked in both load orders",
+    "Existing typography fixture now finishes its native theme switch before measuring retained rewrite rules; all retention assertions kept"
+  ]
+}

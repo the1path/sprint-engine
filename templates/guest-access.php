@@ -28,7 +28,7 @@ $sprint_engine_guest = $sprint_engine_context['guest'];
 <?php endif; ?>
 <?php endif; ?>
 <p><a href="<?php echo esc_url( $sprint_engine_guest['recovery_url'] ); ?>"><?php esc_html_e( 'Forgotten your password?', 'sprint-engine' ); ?></a></p>
-<?php if ( '' !== $sprint_engine_guest['original_url'] ) : ?>
+<?php if ( '' !== $sprint_engine_guest['original_url'] && ! isset( $sprint_engine_guest['form'] ) ) : ?>
 	<p class="se-runner__intro"><?php esc_html_e( 'After signing in or creating an account, use your original Sprint link if you are not returned automatically.', 'sprint-engine' ); ?> <a href="<?php echo esc_url( $sprint_engine_guest['original_url'] ); ?>"><?php esc_html_e( 'Return to this Sprint', 'sprint-engine' ); ?></a></p>
 <?php endif; ?>
 <?php if ( '' !== $sprint_engine_guest['privacy_url'] ) : ?>

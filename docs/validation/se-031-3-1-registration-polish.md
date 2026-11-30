@@ -27,6 +27,26 @@ The exact installed Core archive was not verified at that time. Visibility of
 the Woo form is not evidence of an owner-submitted account or checkout. No site,
 participant details, private extension source or personal screenshots are recorded.
 
+## Subsequent owner acceptance (30 November 2026)
+
+[SE-032 / issue #34](https://github.com/the1path/sprint-engine/issues/34) records
+the owner’s acceptance of SE-031.3.1 staging checks: readable duplicate usernames,
+form layout, account creation/authentication/return and administrator confirmation
+all passed. This is owner-reported acceptance, separate from the executed local
+evidence below and from full SE-031.4 release acceptance.
+
+The owner also reported one intermittent “This form could not be verified” after
+a form was reportedly open about 15 minutes in an incognito window on staging
+with Coming Soon/bypass routing. Refresh and resubmission succeeded. Cause is
+unconfirmed: browser/form lifetime, caching, host bypass or other provenance
+conditions have not been isolated. SE-031.4 must retest fresh and aged forms under
+normal public-equivalent routing/cache conditions. No token lifetime, browser
+verification, authentication or security change is authorised by this observation.
+No private site identifiers, bypass values or participant data are retained.
+
+Settings tabs subsequently ship in unreleased SE-032 source; statements below
+about deferred tabs describe this earlier ticket’s scope.
+
 ## Changes and retained boundaries
 
 New participant logins use native `remove_accents(..., 'en_US')`, strict

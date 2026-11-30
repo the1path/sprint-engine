@@ -2,7 +2,7 @@
 
 Core **0.3.0** is the published WordPress.org release. See the
 [historical candidate validation](validation/se-026-1-release-0.3.0.md).
-SE-028, SE-029, SE-030, SE-031.2 and SE-031.3 are unreleased source changes and require separate publication
+SE-028, SE-029, SE-030, SE-031.2/3/3.1 and SE-032 are unreleased source changes and require separate publication
 authorisation. The root [README](../README.md)
 introduces the product and installation. This directory preserves technical
 guidance and validation evidence.
@@ -35,6 +35,8 @@ guidance and validation evidence.
   MySQL/MariaDB transaction preservation and replay-state deletion race evidence.
 - [SE-031.3.1 registration polish](validation/se-031-3-1-registration-polish.md):
   new-account readable logins, optional password visibility and owner retest evidence.
+- [SE-032 settings organisation](validation/se-032-settings-organisation.md): native
+  tabs, independent forms/assets, browser evidence, owner acceptance and remaining gates.
 - [Contributing](../CONTRIBUTING.md) and [security reporting](../SECURITY.md).
 
 ## Implementation and validation records

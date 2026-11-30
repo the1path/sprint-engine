@@ -92,7 +92,7 @@ final class Onboarding {
 		<section aria-labelledby="sprint-engine-tutorial-title">
 			<h2 id="sprint-engine-tutorial-title"><?php esc_html_e( 'Tutorial Sprint', 'sprint-engine' ); ?></h2>
 			<p><?php esc_html_e( 'Learn by following a real Sprint while you build a different Sprint in another tab. Installing the tutorial is optional.', 'sprint-engine' ); ?></p>
-			<p><?php esc_html_e( 'Your tutorial is published and ready to run, but only WordPress administrators can access it. You can edit or delete it at any time.', 'sprint-engine' ); ?></p>
+			<p><?php esc_html_e( 'The tutorial is for WordPress administrators only. You can edit or delete it at any time.', 'sprint-engine' ); ?></p>
 			<?php if ( is_wp_error( $id ) ) : ?>
 				<p role="alert"><?php echo esc_html( $id->get_error_message() ); ?></p>
 			<?php elseif ( $id && 'trash' !== get_post_status( $id ) ) : ?>
@@ -156,7 +156,7 @@ final class Onboarding {
 		} else {
 			wp_die( esc_html__( 'Choose a valid tutorial action.', 'sprint-engine' ), '', array( 'response' => 400 ) );
 		}
-		wp_safe_redirect( admin_url( 'edit.php?post_type=sprint_engine_sprint&page=sprint-engine-settings' ) );
+		wp_safe_redirect( \ThePath\SprintEngine\Settings\SettingsPage::url( 'general' ) );
 		exit;
 	}
 

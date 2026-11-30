@@ -22,7 +22,7 @@ fs.mkdirSync(output, {recursive: true});
                 await page.goto(fixture.welcome);
                 assert(await page.getByRole('button', {name: 'Install Tutorial Sprint', exact: true}).isVisible());
                 await page.screenshot({path: `${output}/welcome.png`, fullPage: true});
-                await Promise.all([page.waitForURL('**page=sprint-engine-settings'), page.getByRole('button', {name: 'I know how to use Sprint Engine', exact: true}).click()]);
+                await Promise.all([page.waitForURL('**page=sprint-engine-settings&tab=general'), page.getByRole('button', {name: 'I know how to use Sprint Engine', exact: true}).click()]);
                 assert.equal(await page.getByRole('link', {name: 'Open Tutorial Sprint', exact: true}).count(), 0);
                 assert.equal(await page.getByRole('button', {name: 'I know how to use Sprint Engine', exact: true}).count(), 0);
                 await Promise.all([page.waitForNavigation(), page.getByRole('button', {name: 'Install Tutorial Sprint', exact: true}).click()]);

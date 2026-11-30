@@ -79,7 +79,7 @@ set_current_screen( 'plugins' );
 ob_start(); ( new Onboarding() )->notice(); $notice = ob_get_clean();
 tutorial_check( str_contains( $notice, 'Choose how to get started' ), 'Administrator has a clear post-activation welcome link.' );
 ob_start(); Onboarding::panel(); $panel = ob_get_clean();
-tutorial_check( str_contains( $panel, 'Install Tutorial Sprint' ) && str_contains( $panel, 'I know how to use Sprint Engine' ) && str_contains( $panel, 'only WordPress administrators' ), 'Both choices and visibility explanation appear before opt-in.' );
+tutorial_check( str_contains( $panel, 'Install Tutorial Sprint' ) && str_contains( $panel, 'I know how to use Sprint Engine' ) && str_contains( $panel, 'for WordPress administrators only' ), 'Both choices and visibility explanation appear before opt-in.' );
 tutorial_check( str_starts_with( tutorial_control( 'GET', 'install', wp_create_nonce( 'sprint_engine_tutorial' ) ), 'DIED:' ) && array() === tutorial_posts(), 'State-changing GET is rejected.' );
 tutorial_check( str_starts_with( tutorial_control( 'POST', 'install', 'invalid' ), 'DIED:' ) && array() === tutorial_posts(), 'Invalid nonce is rejected without content writes.' );
 tutorial_check( 'REDIRECTED' === tutorial_control( 'POST', 'skip', wp_create_nonce( 'sprint_engine_tutorial' ) ) && 'skipped' === get_option( Onboarding::OPTION ) && array() === tutorial_posts(), 'Explicit skip persists without creating content.' );

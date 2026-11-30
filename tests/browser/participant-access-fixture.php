@@ -40,7 +40,7 @@ add_filter('gettext',function($translation,$text,$domain){return get_option('spr
 MU
 );
 update_option('users_can_register',1);update_option('default_role','subscriber');delete_option(ThePath\SprintEngine\Settings\ParticipantAccounts::OPTION);
-$f=array('home'=>home_url('/'),'settings'=>admin_url('edit.php?post_type=sprint_engine_sprint&page=sprint-engine-settings'),'routes'=>array());$manager=new ThePath\SprintEngine\Content\StructureManager();$map=array();
+$f=array('home'=>home_url('/'),'settings'=>admin_url('edit.php?post_type=sprint_engine_sprint&page=sprint-engine-settings&tab=participant-accounts'),'routes'=>array());$manager=new ThePath\SprintEngine\Content\StructureManager();$map=array();
 foreach(array('open','restricted','unknown','tutorial','corrupt','draft','password','unlaunchable','broken') as $kind){
  $id=wp_insert_post(array('post_type'=>'sprint_engine_sprint','post_status'=>'publish','post_title'=>'PRIVATE '.$kind,'post_name'=>'participant-'.$kind,'post_content'=>'PRIVATE INTRO'));
  $step=$manager->quick_add($id,'PRIVATE STEP');wp_update_post(array('ID'=>$step,'post_status'=>'publish','post_content'=>'PRIVATE STEP BODY'));

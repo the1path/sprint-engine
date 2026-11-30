@@ -1,0 +1,8 @@
+.se-settings { overflow-wrap: anywhere; }
+.se-settings .nav-tab-wrapper { display: flex; flex-wrap: wrap; gap: 4px; }
+.se-settings .nav-tab { float: none; margin-inline: 0; max-inline-size: 100%; box-sizing: border-box; white-space: normal; }
+.se-settings .button { height: auto; white-space: normal; }
+.se-settings details { margin-block: 1em; }
+.se-settings summary { cursor: pointer; font-weight: 600; }
+.se-settings #sprint-engine-participants { max-width: 850px; }
+.se-settings .form-table input.regular-text { max-width: 100%; }

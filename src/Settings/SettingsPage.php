@@ -1,6 +1,6 @@
 <?php
 /**
- * Native WordPress Runner branding settings page.
+ * Native WordPress settings navigation and Runner branding.
  *
  * @package SprintEngine
  */
@@ -13,6 +13,28 @@ defined( 'ABSPATH' ) || exit;
 
 /** Settings API controller; no progress or content writes. */
 final class SettingsPage {
+	/**
+	 * Resolve navigation only; never persist a preference or reflect request values.
+	 *
+	 * @return string Canonical tab.
+	 */
+	public static function active_tab() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only exact allowlist below; never reflect the raw value.
+		$tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? wp_unslash( $_GET['tab'] ) : '';
+		return in_array( $tab, array( 'general', 'participant-accounts', 'branding' ), true ) ? $tab : 'general';
+	}
+
+	/**
+	 * Fixed native Settings destination, shared by notices and action returns.
+	 *
+	 * @param string $tab Canonical tab.
+	 * @return string Admin URL.
+	 */
+	public static function url( $tab = 'general' ) {
+		$tab = in_array( $tab, array( 'general', 'participant-accounts', 'branding' ), true ) ? $tab : 'general';
+		return admin_url( 'edit.php?post_type=sprint_engine_sprint&page=sprint-engine-settings&tab=' . $tab );
+	}
+
 	/**
 	 * Page-specific asset hook.
 	 *
@@ -55,9 +77,16 @@ final class SettingsPage {
 		if ( ! $this->hook || $this->hook !== $hook || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
+		$base = dirname( __DIR__, 2 ) . '/sprint-engine.php';
+		wp_enqueue_style( 'sprint-engine-settings', plugins_url( 'assets/css/settings.css', $base ), array(), Assets::version( 'assets/css/settings.css' ) );
+		if ( 'general' === self::active_tab() ) {
+			wp_enqueue_script( 'sprint-engine-settings-navigation', plugins_url( 'assets/js/settings-navigation.js', $base ), array(), Assets::version( 'assets/js/settings-navigation.js' ), true );
+		}
+		if ( 'branding' !== self::active_tab() ) {
+			return;
+		}
 		wp_enqueue_media();
 		wp_enqueue_style( 'wp-color-picker' );
-		$base = dirname( __DIR__, 2 ) . '/sprint-engine.php';
 		wp_enqueue_style( 'sprint-engine-branding-runner', plugins_url( 'assets/css/runner.css', $base ), array(), Assets::version( 'assets/css/runner.css' ) );
 		wp_enqueue_style( 'sprint-engine-runner-settings', plugins_url( 'assets/css/runner-settings.css', $base ), array( 'sprint-engine-branding-runner' ), Assets::version( 'assets/css/runner-settings.css' ) );
 		wp_add_inline_style( 'sprint-engine-runner-settings', '#se-branding-preview{' . RunnerBranding::css() . '}' );
@@ -83,7 +112,7 @@ final class SettingsPage {
 		}
 		check_admin_referer( 'sprint_engine_reset_branding' );
 		delete_option( RunnerBranding::OPTION );
-		wp_safe_redirect( admin_url( 'edit.php?post_type=sprint_engine_sprint&page=sprint-engine-settings&settings-updated=true' ) );
+		wp_safe_redirect( self::url( 'branding' ) . '&settings-updated=true' );
 		exit;
 	}
 
@@ -92,6 +121,48 @@ final class SettingsPage {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You cannot manage these settings.', 'sprint-engine' ), '', array( 'response' => 403 ) );
 		}
+		$tab  = self::active_tab();
+		$tabs = array(
+			'general'              => __( 'General', 'sprint-engine' ),
+			'participant-accounts' => __( 'Participant Accounts', 'sprint-engine' ),
+			'branding'             => __( 'Branding', 'sprint-engine' ),
+		);
+		?>
+		<div class="wrap se-settings">
+			<h1><?php esc_html_e( 'Sprint Engine Settings', 'sprint-engine' ); ?></h1>
+			<?php settings_errors(); ?>
+			<nav class="nav-tab-wrapper" aria-label="<?php esc_attr_e( 'Sprint Engine settings', 'sprint-engine' ); ?>" data-participant-settings-url="<?php echo esc_url( self::url( 'participant-accounts' ) . '#sprint-engine-participants' ); ?>">
+				<?php foreach ( $tabs as $key => $label ) : ?>
+					<a class="nav-tab<?php echo $tab === $key ? ' nav-tab-active' : ''; ?>" href="<?php echo esc_url( self::url( $key ) ); ?>" <?php echo $tab === $key ? 'aria-current="page"' : ''; ?>><?php echo esc_html( $label ); ?></a>
+				<?php endforeach; ?>
+			</nav>
+			<?php
+			if ( 'participant-accounts' === $tab ) {
+				ParticipantAccountsAdmin::render();
+			} elseif ( 'branding' === $tab ) {
+				$this->branding();
+			} else {
+				$this->general();
+			}
+			?>
+		</div>
+		<?php
+	}
+
+	/** Dashboard navigation and the existing independent tutorial actions. */
+	private function general() {
+		?>
+		<section aria-labelledby="se-dashboard-settings-title">
+			<h2 id="se-dashboard-settings-title"><?php esc_html_e( 'Member Dashboard', 'sprint-engine' ); ?></h2>
+			<p><?php esc_html_e( 'Your member Dashboard is available at:', 'sprint-engine' ); ?> <a href="<?php echo esc_url( \ThePath\SprintEngine\Dashboard\Routes::url() ); ?>"><?php echo esc_html( \ThePath\SprintEngine\Dashboard\Routes::url() ); ?></a></p>
+			<p><a class="button" href="<?php echo esc_url( \ThePath\SprintEngine\Dashboard\Routes::url() ); ?>"><?php esc_html_e( 'View Dashboard', 'sprint-engine' ); ?></a></p>
+		</section>
+		<?php
+		\ThePath\SprintEngine\Tutorial\Onboarding::panel();
+	}
+
+	/** Existing branding controls and full two-column preview. */
+	private function branding() {
 		$config  = RunnerBranding::get();
 		$colors  = array(
 			'primary'      => __( 'Primary colour', 'sprint-engine' ),
@@ -108,16 +179,6 @@ final class SettingsPage {
 			'rounded' => __( 'Rounded', 'sprint-engine' ),
 		);
 		?>
-		<div class="wrap">
-			<h1><?php esc_html_e( 'Sprint Engine Settings', 'sprint-engine' ); ?></h1>
-			<?php settings_errors(); ?>
-			<?php ParticipantAccountsAdmin::render(); ?>
-			<?php \ThePath\SprintEngine\Tutorial\Onboarding::panel(); ?>
-			<section aria-labelledby="se-dashboard-settings-title">
-				<h2 id="se-dashboard-settings-title"><?php esc_html_e( 'Member Dashboard', 'sprint-engine' ); ?></h2>
-				<p><?php esc_html_e( 'Your member Dashboard is available at:', 'sprint-engine' ); ?> <a href="<?php echo esc_url( \ThePath\SprintEngine\Dashboard\Routes::url() ); ?>"><?php echo esc_html( \ThePath\SprintEngine\Dashboard\Routes::url() ); ?></a></p>
-				<p><a class="button" href="<?php echo esc_url( \ThePath\SprintEngine\Dashboard\Routes::url() ); ?>"><?php esc_html_e( 'View Dashboard', 'sprint-engine' ); ?></a></p>
-			</section>
 			<h2><?php esc_html_e( 'Runner Branding', 'sprint-engine' ); ?></h2>
 			<p><?php esc_html_e( 'These settings apply to every Sprint on this site. Preview changes below, then save to apply them.', 'sprint-engine' ); ?></p>
 			<div class="se-branding-layout">
@@ -160,7 +221,7 @@ final class SettingsPage {
 							<p id="se-font-help" class="description"><?php esc_html_e( 'Website font uses the system default if the site font is unavailable. Fonts in the Choose a font group are served from this plugin.', 'sprint-engine' ); ?></p>
 						</td></tr>
 					</table>
-					<?php submit_button(); ?>
+					<?php submit_button( __( 'Save branding settings', 'sprint-engine' ) ); ?>
 				</form>
 				<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
 					<input type="hidden" name="action" value="sprint_engine_reset_branding">
@@ -187,7 +248,6 @@ final class SettingsPage {
 					</div>
 				</section>
 			</div>
-		</div>
 		<?php
 	}
 }

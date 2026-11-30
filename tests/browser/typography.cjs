@@ -136,7 +136,7 @@ async function run() {
         async function save() {
             await Promise.all([
                 settings.waitForURL(/settings-updated=true/),
-                settings.getByRole('button', {name: 'Save Changes', exact: true}).click(),
+                settings.getByRole('button', {name: 'Save branding settings', exact: true}).click(),
             ]);
         }
         await checkSurfaces(website, fixture.websiteFont);
