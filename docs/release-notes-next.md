@@ -1,5 +1,13 @@
 # Planned Core release notes
 
+SE-031.4.1 (unreleased) normalizes only the owned `BIGINT(20) UNSIGNED` declaration
+when native metadata reports equivalent widthless `BIGINT UNSIGNED`. Repeat
+`dbDelta` proof remains mandatory, with independent column/index/InnoDB checks.
+Existing schema and records are retained; no metadata version changes. See
+[installer compatibility validation](validation/se-031-4-1-installer-compatibility.md).
+SE-032 staging checks are owner-reported accepted; full SE-031.4 acceptance and
+separate release preparation remain required.
+
 Draft material for separately authorised Core **0.4.0** release preparation after
 SE-031.4 and owner acceptance. This does not bump plugin version, Stable tag or
 schema, or authorise merging, deployment, publication or release. Current

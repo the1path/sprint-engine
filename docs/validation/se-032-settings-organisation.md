@@ -66,6 +66,12 @@ access, token lifetime, authentication, cookie, limiter or progress code changed
 
 ## Owner acceptance and intermittent observation
 
+Issue [#36](https://github.com/the1path/sprint-engine/issues/36) records the owner's
+acceptance of **SE-032** staging checks: all passed. Recorded 30 November 2026 as
+owner-reported acceptance, separate from this report's local evidence and full
+SE-031.4/release certification. No additional installed-build provenance or host
+coverage is inferred from that report.
+
 Issue #34 records the owner's acceptance of **SE-031.3.1** staging checks:
 readable duplicate usernames, form layout, account creation/authentication/return
 and administrator confirmation all passed. This is **owner-reported acceptance**,

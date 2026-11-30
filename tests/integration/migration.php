@@ -41,7 +41,7 @@ $enrolments = $wpdb->prefix . 'sprint_engine_enrolments';
 $progress = $wpdb->prefix . 'sprint_engine_step_progress';
 try {
 	migration_check( ( new Installer() )->install(), 'Fresh v2 install succeeds with non-default prefix.' );
-	foreach ( Migrations::version_two() as $sql ) { migration_check( array() === dbDelta( $sql, false ), 'Fresh schema includes expected columns/defaults/indexes and repeat has no changes.' ); }
+	foreach ( Migrations::version_two() as $table => $sql ) { migration_check( array() === dbDelta( ThePath\SprintEngine\Database\Schema::compatible_sql( $table, $sql ), false ), 'Fresh schema includes expected columns/defaults/indexes and repeat has no changes.' ); }
 	$wpdb->query( "DROP TABLE $progress" );
 	$wpdb->query( "DROP TABLE $enrolments" );
 	foreach ( Migrations::version_one() as $sql ) { dbDelta( $sql ); }

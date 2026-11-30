@@ -73,7 +73,8 @@ $wpdb->suppress_errors( $previous );
 $before_enrolments = $wpdb->get_results( "SELECT * FROM $enrolments", ARRAY_A );
 $before_progress   = $wpdb->get_results( "SELECT * FROM $progress", ARRAY_A );
 sprint_engine_test_check( ( new ThePath\SprintEngine\Database\Installer() )->install(), 'Repeat installation succeeds.' );
-foreach ( ThePath\SprintEngine\Database\Migrations::version_two() as $sql ) {
+foreach ( ThePath\SprintEngine\Database\Migrations::version_two() as $table => $sql ) {
+	$sql = ThePath\SprintEngine\Database\Schema::compatible_sql( $table, $sql );
 	sprint_engine_test_check( array() === dbDelta( $sql ), 'Second dbDelta pass needs no schema changes.' );
 }
 deactivate_plugins( $plugin );
