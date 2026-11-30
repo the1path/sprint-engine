@@ -53,22 +53,19 @@ settings-only slice before account creation was authorised.
 
 Provider hints still encode the canonical URL as one query value, preserving
 percent-encoded international slugs, subdirectory homes and existing queries.
-Member/progress/REST authority, public hooks, version/schema/routes and Pro source
-remain unchanged. SE-032 organises the existing settings into native General,
-Participant Accounts and Branding tabs; see [settings validation](validation/se-032-settings-organisation.md). The existing Pro History
-retention/table-definition failure remains an **outstanding SE-031.4 release
-acceptance investigation**, including unchanged-baseline reproduction; its
-assertion is not suppressed. Floor Journey native autosave remains open. Fresh
-WP 6.0/MySQL 8 activation (`dbDelta` display-width churn) was also recorded;
-see [SE-031.3.1 evidence](validation/se-031-3-1-registration-polish.md).
-The owner reports all SE-032 staging checks passed (issue #36); this is owner
-acceptance, not full release certification. The separately reviewed
-[SE-031.4.1 installer candidate](validation/se-031-4-1-installer-compatibility.md)
-addresses the integer representation mismatch with metadata-driven owned SQL and
-strict live schema verification. No schema/version bump or global WordPress patch
-is involved; published artifacts and earlier evidence remain unchanged.
-Core 0.4.0 release preparation is a separate gate
-after adapter, full acceptance and owner approval. Feature freeze otherwise remains.
+Member/progress/REST authority, public hooks, version, schema and routes retain
+their existing contracts. SE-032 organises the existing settings into native
+General, Participant Accounts and Branding tabs. The owner passed the SE-032
+staging settings checks. [Settings validation](validation/se-032-settings-organisation.md).
+
+The merged SE-031.4.1 installer fix addresses fresh WP 6.0/MySQL 8 activation
+through metadata-driven owned SQL and strict live schema verification.
+SE-031.4 verified repeat installation, migration, permissions, retention and
+registration on the pinned candidate, including current and floor MariaDB and
+targeted MySQL. The consolidated run also found a fresh native sign-in failure
+after signup with an apostrophe or backslash in the password. Review that
+finding separately before sign-off. Hosting and owner acceptance remain open. [Installer fix](validation/se-031-4-1-installer-compatibility.md),
+[consolidated Core validation](validation/se-031-4-final-technical-acceptance.md).
 
 ### Optional Tutorial Sprint (SE-030, unreleased)
 
@@ -864,12 +861,10 @@ Mode-specific enhancement retains native disclosures without JavaScript and
 keeps inactive values. Setup warnings use Gutenberg’s native notice area in
 Sprint/Step editors, with the same capability and policy checks. See
 [navigation, compatibility and test contracts](validation/se-032-settings-organisation.md).
-Core **0.4.0** release preparation remains a separately
-authorised ticket after the Pro classifier adapter and SE-031.4 full security,
-hosting, commerce, regression and owner acceptance. The unchanged Pro History
-retention/table-definition baseline failure is an **outstanding SE-031.4 release
-acceptance investigation**; do not suppress its assertion or treat baseline
-reproduction as acceptance.
+The [SE-031.4 Core validation](validation/se-031-4-final-technical-acceptance.md)
+records the executed standalone matrix, candidate ZIP and remaining gates.
+Core **0.4.0** release preparation requires separate approval after host,
+security, commerce and owner acceptance.
 
 The additional `composer test:registration` suites need a correctly configured
 disposable HTTPS native-mysqli site and `proc_open` for independent database
