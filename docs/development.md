@@ -62,8 +62,9 @@ The merged SE-031.4.1 installer fix addresses fresh WP 6.0/MySQL 8 activation
 through metadata-driven owned SQL and strict live schema verification.
 SE-031.4 verified repeat installation, migration, permissions, retention and
 registration on the pinned candidate, including current and floor MariaDB and
-targeted MySQL. Hosting and owner acceptance remain open for 0.4.0 release
-preparation. [Installer fix](validation/se-031-4-1-installer-compatibility.md),
+targeted MySQL. The consolidated run also found a fresh native sign-in failure
+after signup with an apostrophe or backslash in the password. Review that
+finding separately before sign-off. Hosting and owner acceptance remain open. [Installer fix](validation/se-031-4-1-installer-compatibility.md),
 [consolidated Core validation](validation/se-031-4-final-technical-acceptance.md).
 
 ### Optional Tutorial Sprint (SE-030, unreleased)

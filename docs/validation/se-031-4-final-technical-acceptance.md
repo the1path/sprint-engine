@@ -2,7 +2,8 @@
 
 30 November 2026. The standalone candidate is fetched `main` at
 `af691bec2566b090f482eee68923da3bad13ce49`, including merged [PR #37](https://github.com/the1path/sprint-engine/pull/37).
-The work started from a clean checkout. Core remains 0.3.0 with schema 2 and
+The work started from a clean checkout. Local acceptance is blocked by a
+confirmed fresh native sign-in failure. Core remains 0.3.0 with schema 2 and
 WordPress 6.0 / PHP 8.0 compatibility floors. The candidate includes unreleased
 development changes.
 
@@ -44,10 +45,32 @@ allowlist and entry-byte verifier passed.
 | Build timestamp (UTC) | `2026-11-30T15:28:20.0955369Z` |
 | SHA-256 | `82db8cfecc2f3a6e4ef9a527a32e61a198c2a4108a5a3edd9bee69c8ed20ace1` |
 
+## Confirmed fresh native sign-in failure
+
+On the current stack a fresh WordPress sign-in rejected an exact password
+accepted by Core signup. The same behavior reproduced on the packaged
+standalone floor fixture with two independent test accounts. All four floor
+registrations returned HTTP 303, reached canonical Ready, and stored hashes
+that verified against the entered password. Fresh native sign-in produced
+these results after starting a separate native HTTP cookie session for each account.
+
+| Password control | Native login | Canonical Ready in fresh session |
+| --- | --- | --- |
+| Ordinary password | HTTP 302 | Yes |
+| Apostrophe | HTTP 200, incorrect password | No |
+| Backslash | HTTP 200, incorrect password | No |
+| Unicode without either punctuation character | HTTP 302 | Yes |
+
+Core unslashes the registration password before native insertion and uses
+explicit credentials for its initial WordPress sign-in. The native WordPress
+login path takes its password from the slashed POST when gathering its own
+credentials. Separate review is required before acceptance. No runtime fix
+was attempted.
+
 ## Remaining acceptance
 
-The targeted local matrix found no Core product failures. The focused
-participant-access suite exercised a single-site installation. Full multisite,
+The focused participant-access suite exercised a single-site installation.
+Full multisite,
 other database/platform combinations, production mail and security providers,
 hosting/CDN cache isolation and live commerce remain outside this result.
 Retest normal fresh and aged signup on the intended host and record the
