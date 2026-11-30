@@ -97,6 +97,7 @@ foreach(array('#000000'=>'#ffffff','#205b48'=>'#ffffff','#ffffee'=>'#000000','#f
 wp_styles()->queue = array(); wp_scripts()->queue = array();
 $page->enqueue('index.php');
 check_branding(!wp_style_is('sprint-engine-runner-settings','enqueued') && !wp_script_is('media-views','enqueued'), 'Unrelated admin omits settings assets');
+$_GET['tab'] = 'branding';
 $page->enqueue(get_plugin_page_hookname('sprint-engine-settings','edit.php?post_type=sprint_engine_sprint'));
 check_branding(wp_style_is('sprint-engine-runner-settings','enqueued') && wp_script_is('wp-color-picker','enqueued') && wp_script_is('media-views','enqueued'), 'Settings assets and core facilities scoped');
 check_branding(wp_styles()->registered['sprint-engine-runner-settings']->ver === ThePath\SprintEngine\Assets::version('assets/css/runner-settings.css'), 'Admin asset fingerprint');

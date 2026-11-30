@@ -20,7 +20,7 @@ See [accounts/lifecycle contracts](participant-accounts.md),
 [SE-031.2 validation](validation/se-031-2-participant-access.md) and
 [SE-031.3 validation](validation/se-031-3-native-registration.md).
 Canonical return encoding preserves international percent-encoded slugs,
-subdirectory homes and existing provider queries. Settings tabs remain deferred.
+subdirectory homes and existing provider queries.
 PR #31's database follow-up replaces the MariaDB-only transaction variable with
 a MySQL/MariaDB savepoint probe and rejects replay-state deletion during the mutex
 wait. It retains original-connection ownership and fail-closed storage contracts;
@@ -30,13 +30,29 @@ name fields, optional password visibility and clearer explicit administrator
 confirmation. See [polish validation](validation/se-031-3-1-registration-polish.md).
 No existing username migration or account/authentication policy change is included.
 
+SE-032 adds native General, Participant Accounts and Branding tabs to the existing
+Settings screen, with scoped controls/assets and independent save/error returns.
+Tutorial actions stay on General; Branding retains its full preview. Confirmation
+status reflects current checks, and the ordinary native signup form omits repeated
+return guidance while recovery/delegation retains it. See [validation and owner
+acceptance](validation/se-032-settings-organisation.md). No new setting, policy,
+security/authentication, version, schema or Pro change is included.
+Owner accepted SE-031.3.1 staging checks; a single intermittent verification
+observation remains unconfirmed and is reserved for SE-031.4 public-equivalent
+routing/cache and fresh/aged-form retesting.
+
 The existing Pro History retention/table-definition assertion failure remains an
 **outstanding SE-031.4 release acceptance investigation**. It is also reproduced
 on unchanged baseline; this does not satisfy the gate. Keep the assertion and
 obtain investigation/retest evidence before acceptance. A separately approved Pro
 classifier adapter, complete host/security/commerce/regression and owner staging
 acceptance precede release preparation. Review all unreleased Tutorial and other
-source changes, metadata and package together.
+source changes, metadata and package together. The floor Journey native autosave
+failure and fresh WP 6.0/MySQL 8 activation refusal (`dbDelta` display-width churn)
+also remain open; see [SE-031.3.1 evidence](validation/se-031-3-1-registration-polish.md).
+Separate release preparation still needs WordPress 7.2 compatibility evidence,
+fresh tutorial owner acceptance, WordPress.org listing/readme/FAQ/screenshots,
+version/changelog and final package review. No publication is authorised here.
 
 - SE-028: add the presentation-only after-Step content action for an authorized
   in-progress Runner. See [its contract and validation](validation/se-028-runner-step-content-hook.md).

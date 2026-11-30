@@ -45,8 +45,8 @@ Install the released plugin from the
 for **Sprint Engine** in **Plugins → Add New** in your WordPress administration area.
 Activate it, then open **Sprints** to create your first journey.
 
-The **0.3.0** release candidate requires WordPress **6.0+** and PHP **8.0+**.
-WordPress.org serves **0.2.2**. Custom Complete Step and Restart integrations
+Core **0.3.0** requires WordPress **6.0+** and PHP **8.0+**.
+WordPress.org serves **0.3.0**. Custom Complete Step and Restart integrations
 need the [0.3.0 migration guide](docs/migration-0.3.0.md). Participants need a
 WordPress account; the Runner requires pretty permalinks and JavaScript for progress
 actions. Publish every Step, save the order, then publish and mark the Sprint
@@ -63,10 +63,15 @@ requires no Composer dependencies.
 
 Development source includes an optional, administrator-only six-Step Tutorial
 Sprint for first-install onboarding (SE-030). Activation creates no sample content;
-administrators explicitly install it from Welcome or Sprints → Settings. This
+administrators explicitly install it from Welcome or Sprints → Settings → General. This
 addition awaits a separately authorised release. See the
 [tutorial validation and staging checklist](docs/validation/se-030-first-install-tutorial.md)
 and [planned release notes](docs/release-notes-next.md).
+
+Unreleased SE-032 source organises the existing Settings screen into native
+General, Participant Accounts and Branding tabs. Settings and account/security
+behaviour are preserved. [Validation and owner acceptance](docs/validation/se-032-settings-organisation.md)
+record the remaining SE-031.4 gates; release preparation remains separate.
 
 With PHP, Composer and Node.js available, the existing development checks are:
 

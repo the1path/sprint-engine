@@ -12,7 +12,15 @@ Open **Sprints → Settings → Participant Accounts**, choose a mode and save.
 Branding and Tutorial retain separate forms. Settings shows the selected mode;
 without JavaScript, open its native disclosure. Switching modes retains saved
 URLs and the native-form preference. Invalid submissions preserve the complete
-previous configuration. Settings tabs are deferred.
+previous configuration. General contains Dashboard/Tutorial actions; Branding
+retains the full live preview. All three tabs are native links usable without
+JavaScript, and each form returns to its own tab on save or validation error.
+Setup notices deep-link to `&tab=participant-accounts#sprint-engine-participants`.
+The old base Settings URL opens General. A legacy fragment-only participant
+bookmark is redirected by a small client-side compatibility script when no `tab`
+is present; without JavaScript, follow the Participant Accounts tab. Fragments
+are never available to PHP. No saved tab preference or settings migration exists.
+See [SE-032 validation](validation/se-032-settings-organisation.md).
 
 | Mode | Behaviour |
 | --- | --- |

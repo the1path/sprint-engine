@@ -54,10 +54,14 @@ settings-only slice before account creation was authorised.
 Provider hints still encode the canonical URL as one query value, preserving
 percent-encoded international slugs, subdirectory homes and existing queries.
 Member/progress/REST authority, public hooks, version/schema/routes and Pro source
-remain unchanged. Settings tabs are deferred. The existing Pro History
+remain unchanged. SE-032 organises the existing settings into native General,
+Participant Accounts and Branding tabs; see [settings validation](validation/se-032-settings-organisation.md). The existing Pro History
 retention/table-definition failure remains an **outstanding SE-031.4 release
 acceptance investigation**, including unchanged-baseline reproduction; its
-assertion is not suppressed. Core 0.4.0 release preparation is a separate gate
+assertion is not suppressed. Floor Journey native autosave and fresh
+WP 6.0/MySQL 8 activation (`dbDelta` display-width churn) also remain open;
+see [SE-031.3.1 evidence](validation/se-031-3-1-registration-polish.md).
+Core 0.4.0 release preparation is a separate gate
 after adapter, full acceptance and owner approval. Feature freeze otherwise remains.
 
 ### Optional Tutorial Sprint (SE-030, unreleased)
@@ -69,7 +73,7 @@ create sample content. An existing installation is detected from version/schema
 options, existing Sprint/Step content or owned tables; an upgrade gets no welcome
 prompt. The per-site choice survives reactivation and updates.
 
-**Sprints → Settings → Tutorial Sprint** also provides explicit opt-in after a
+**Sprints → Settings → General → Tutorial Sprint** also provides explicit opt-in after a
 skip, **Open Tutorial Sprint** using its current canonical Runner URL, and an
 editor link. SE-030.1's six original native-block Steps take one person from an
 outcome and three planned actions to their own published Sprint: create its Start
@@ -433,7 +437,7 @@ implementation evidence and prerequisite requirements.
 ## My Sprints member Dashboard (SE-013)
 
 The built-in core/free Dashboard is at `/sprint-engine/dashboard/` and needs no
-WordPress Page. Sprints → Settings shows its canonical link. Anonymous visitors
+WordPress Page. Sprints → Settings → General shows its canonical link. Anonymous visitors
 go to WordPress login and return here. The standalone page shares Runner branding.
 Save & Exit returns to My Sprints without a write; Start and Completion offer
 Back to My Sprints. The author's completion CTA stays separate.
@@ -776,7 +780,7 @@ candidate and why it was held.
 
 ## Runner Branding
 
-Administrators can open **Sprints → Settings → Runner Branding** to choose an
+Administrators can open **Sprints → Settings → Branding** to choose an
 optional Media Library logo, primary/background/surface/text/muted colours and
 Square, Subtle, Soft or Rounded corners. Typography offers the website's
 declared body font, Sprint Engine's system default, or a locally bundled font.
@@ -846,9 +850,15 @@ remains read-only; registration processing occurs only at the existing actual
 request preparation boundary. No Pro edits, version/schema/rewrite/dependency
 changes, automatic Start or settings tabs are part of this implementation.
 
-Owner-requested **Settings page tabs remain a deferred UX improvement**. Current
-mode-specific progressive enhancement uses native disclosures without JavaScript
-and retains inactive values. Core **0.4.0** release preparation remains a separately
+SE-032 implements **General, Participant Accounts and Branding** as native links
+on the existing Settings page. Only the selected tab renders its controls and
+assets. General contains Dashboard navigation and all Tutorial actions; Branding
+keeps the full preview. Each independent save/error/reset returns to its tab.
+Mode-specific enhancement retains native disclosures without JavaScript and
+keeps inactive values. Setup warnings use Gutenberg’s native notice area in
+Sprint/Step editors, with the same capability and policy checks. See
+[navigation, compatibility and test contracts](validation/se-032-settings-organisation.md).
+Core **0.4.0** release preparation remains a separately
 authorised ticket after the Pro classifier adapter and SE-031.4 full security,
 hosting, commerce, regression and owner acceptance. The unchanged Pro History
 retention/table-definition baseline failure is an **outstanding SE-031.4 release

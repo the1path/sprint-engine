@@ -9,7 +9,7 @@ assert(['localhost', '127.0.0.1'].includes(new URL(f.home).hostname));
 const results = [];
 const check = (value, name) => { assert(value, name); results.push(name); console.log('PASS: ' + name); };
 function control(command, value) {
- const r = cp.spawnSync(process.env.SE_TEST_PHP || 'php', [path.join(__dirname, 'participant-access-fixture.php'), manifest, command, value || ''], { encoding: 'utf8' });
+ const r = cp.spawnSync(process.env.SE_TEST_PHP || 'php', [...(process.env.SE_TEST_PHP_INI ? ['-c', process.env.SE_TEST_PHP_INI] : []), path.join(__dirname, 'participant-access-fixture.php'), manifest, command, value || ''], { encoding: 'utf8' });
  assert.equal(r.status, 0, r.stderr); return r.stdout ? JSON.parse(r.stdout) : null;
 }
 const option = 'sprint_engine_participant_accounts';
@@ -34,18 +34,18 @@ const option = 'sprint_engine_participant_accounts';
  check(r.status() === 403 && control('inspect').settings.mode === '', 'GET with a form nonce cannot submit participant settings');
  async function save(mode, disable = true, registration = f.registration, login = '') {
   await page.goto(f.settings); await page.locator(`[name="${option}[mode]"][value="${mode}"]`).check();
+  for(const details of await page.locator('#sprint-engine-participants details').all()) if(!await details.evaluate(el=>el.open)) await details.locator('summary').click();
   await page.locator('#sprint-engine-registration_url').fill(registration); await page.locator('#sprint-engine-login_url').fill(login);
-  if (!(await page.locator('#sprint-engine-participants details').evaluate(el => el.open))) await page.locator('#sprint-engine-participants summary').click();
   const box = page.locator(`[type="checkbox"][name="${option}[disable_native]"]`); if (disable) await box.check(); else await box.uncheck();
   await page.getByRole('button', { name: 'Save participant settings', exact: true }).click(); await page.waitForLoadState('load');
  }
  await save('built_in');
- check(control('inspect').settings.disable_native === true && await page.getByText('Preference saved:', { exact: false }).first().isVisible(), 'Deliberate built-in save records preference and pending status');
+ check(control('inspect').settings.disable_native === true && await page.getByText('Account creation is unavailable.', { exact: false }).first().isVisible(), 'Unconfirmed built-in save retains preference and unavailable status');
  if (process.env.SE_TEST_SCREENSHOTS === 'yes') { fs.mkdirSync('docs/validation/images/se-031-2', { recursive: true }); await page.locator('#sprint-engine-participants').screenshot({ path: 'docs/validation/images/se-031-2/settings-pending.png' }); }
  r = await guest.request.get(new URL('wp-login.php?action=register', f.home).href);
- check(r.status() === 200 && (await r.text()).includes('name="user_login"'), 'Checked preference leaves native registration operational in this slice');
+ check(r.status() === 200 && (await r.text()).includes('name="user_login"'), 'Unconfirmed built-in preference retains native WordPress registration policy');
  await save('built_in', false); await page.reload();
- check(!(await page.locator(`[type="checkbox"][name="${option}[disable_native]"]`).isChecked()) && (await page.locator('#sprint-engine-participants').innerText()).includes('not protected'), 'Unchecked choice persists with inline warning');
+ check(!(await page.locator(`[type="checkbox"][name="${option}[disable_native]"]`).isChecked()) && (await page.locator('#sprint-engine-participants').innerText()).includes('outside Sprint Engine’s form-specific abuse controls'), 'Unchecked choice persists with inline warning');
  await save('invitation', false); await save('built_in', false);
  check(control('inspect').settings.disable_native === false, 'Mode round-trip preserves explicit native opt-out');
  await save('external', false);
@@ -62,7 +62,7 @@ const option = 'sprint_engine_participant_accounts';
  check(r.headers()['cache-control'].includes('private') && r.headers()['cache-control'].includes('no-store') && r.headers()['x-robots-tag'] === 'noindex, nofollow', 'Dynamic guest responses private/no-store/noindex');
  for (const kind of ['restricted', 'unknown']) {
   await runner.goto(f.routes[kind].url);
-  check(!(await runner.getByRole('link', { name: 'Create account', exact: true }).count()) && await runner.getByRole('link', { name: 'Sign in to check access', exact: true }).isVisible(), kind + ' offers neutral sign-in without entitlement promise');
+  check(!(await runner.getByRole('link', { name: 'Create account', exact: true }).count()) && await runner.getByRole('link', { name: 'Sign in', exact: true }).isVisible(), kind + ' offers neutral sign-in without entitlement promise');
  }
  for (const kind of ['draft', 'password', 'unlaunchable', 'broken']) {
   r = await guest.request.get(f.routes[kind].url, { maxRedirects: 0 });
@@ -89,11 +89,11 @@ const option = 'sprint_engine_participant_accounts';
  check(await runner.locator('#lostpasswordform').isVisible(), 'Recovery handoff renders native reset request form');
  const after = control('inspect'); check(JSON.stringify(statusBefore.attempts) === JSON.stringify(after.attempts) && statusBefore.users === after.users, 'Settings and all guest/login GETs create no account or attempt');
  // Branding reset and tutorial controls use separate stores/forms.
- await page.goto(f.settings); const stored = control('inspect').settings;
+ await page.goto(f.settings.replace('tab=participant-accounts','tab=branding')); const stored = control('inspect').settings;
  await page.getByRole('button', { name: 'Reset to defaults', exact: true }).click(); await page.waitForLoadState('load');
  check(JSON.stringify(stored) === JSON.stringify(control('inspect').settings), 'Branding reset preserves participant configuration');
  await page.locator('#se-primary').fill('#482070'); await page.locator('#se-branding-font').selectOption('lato');
- await page.getByRole('button', { name: 'Save Changes', exact: true }).click(); await page.waitForLoadState('load');
+ await page.getByRole('button', { name: 'Save branding settings', exact: true }).click(); await page.waitForLoadState('load');
  await runner.goto(f.routes.open.url);
  check(await runner.getByRole('link', { name: 'Sign in', exact: true }).evaluate(el => getComputedStyle(el).backgroundColor === 'rgb(72, 32, 112)' && getComputedStyle(el).fontFamily.includes('Lato')), 'Guest sign-in inherits saved Runner colour and typography');
  await page.getByRole('button', { name: 'Reset to defaults', exact: true }).click(); await page.waitForLoadState('load');
@@ -103,7 +103,7 @@ const option = 'sprint_engine_participant_accounts';
  check(await runner.getByRole('link', { name: 'Sign in', exact: true }).evaluate(el => el === document.activeElement && getComputedStyle(el).outlineStyle !== 'none'), 'Keyboard Tab reaches sign-in with visible focus');
  const shots = path.join('docs', 'validation', 'images', 'se-031-2'); fs.mkdirSync(shots, { recursive: true });
  if (process.env.SE_TEST_SCREENSHOTS === 'yes') {
-  await page.locator('#sprint-engine-participants').screenshot({ path: path.join(shots, 'settings.png') });
+  await page.goto(f.settings); await page.locator('#sprint-engine-participants').screenshot({ path: path.join(shots, 'settings.png') });
  }
  for (const width of [320, 390, 1440]) {
   await runner.setViewportSize({ width, height: 1000 });

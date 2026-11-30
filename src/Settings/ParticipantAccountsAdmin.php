@@ -17,6 +17,30 @@ final class ParticipantAccountsAdmin {
 		add_action( 'admin_init', array( $this, 'register' ) );
 		add_action( 'admin_notices', array( $this, 'notice' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_notice' ) );
+	}
+
+	/** Keep the existing setup warning visible in Gutenberg's native notice area. */
+	public function enqueue_notice() {
+		$screen = get_current_screen();
+		if ( ! current_user_can( 'manage_options' ) || ! $screen || ! $screen->is_block_editor() || ! in_array( $screen->post_type, array( 'sprint_engine_sprint', 'sprint_engine_step' ), true ) ) {
+			return;
+		}
+		$message = ParticipantAccounts::status();
+		if ( '' === $message ) {
+			return;
+		}
+		$asset = 'assets/js/participant-notice.js';
+		wp_enqueue_script( 'sprint-engine-participant-notice', plugins_url( $asset, dirname( __DIR__, 2 ) . '/sprint-engine.php' ), array( 'wp-dom-ready', 'wp-data', 'wp-notices' ), \ThePath\SprintEngine\Assets::version( $asset ), true );
+		wp_localize_script(
+			'sprint-engine-participant-notice',
+			'sprintEngineParticipantNotice',
+			array(
+				'message' => __( 'Participant Accounts:', 'sprint-engine' ) . ' ' . $message,
+				'label'   => __( 'Review participant setup', 'sprint-engine' ),
+				'url'     => SettingsPage::url( 'participant-accounts' ) . '#sprint-engine-participants',
+			)
+		);
 	}
 
 	/**
@@ -25,7 +49,7 @@ final class ParticipantAccountsAdmin {
 	 * @param string $hook Current admin page hook.
 	 */
 	public function enqueue( $hook ) {
-		if ( current_user_can( 'manage_options' ) && str_ends_with( $hook, '_page_sprint-engine-settings' ) ) {
+		if ( current_user_can( 'manage_options' ) && str_ends_with( $hook, '_page_sprint-engine-settings' ) && 'participant-accounts' === SettingsPage::active_tab() ) {
 			$asset = 'assets/js/participant-settings.js';
 			wp_enqueue_script( 'sprint-engine-participant-settings', plugins_url( $asset, dirname( __DIR__, 2 ) . '/sprint-engine.php' ), array(), \ThePath\SprintEngine\Assets::version( $asset ), true );
 		}
@@ -62,7 +86,7 @@ final class ParticipantAccountsAdmin {
 		}
 		$message = ParticipantAccounts::status();
 		if ( '' !== $message ) {
-			echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Participant Accounts:', 'sprint-engine' ) . '</strong> ' . esc_html( $message ) . ' <a href="' . esc_url( admin_url( 'edit.php?post_type=sprint_engine_sprint&page=sprint-engine-settings#sprint-engine-participants' ) ) . '">' . esc_html__( 'Review participant setup', 'sprint-engine' ) . '</a></p></div>';
+			echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Participant Accounts:', 'sprint-engine' ) . '</strong> ' . esc_html( $message ) . ' <a href="' . esc_url( SettingsPage::url( 'participant-accounts' ) . '#sprint-engine-participants' ) . '">' . esc_html__( 'Review participant setup', 'sprint-engine' ) . '</a></p></div>';
 		}
 	}
 
@@ -71,8 +95,18 @@ final class ParticipantAccountsAdmin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		$config = ParticipantAccounts::get();
-		$modes  = array(
+		$config      = ParticipantAccounts::get();
+		$issues      = \ThePath\SprintEngine\Registration\Policy::prerequisites();
+		$confirmed   = \ThePath\SprintEngine\Registration\Policy::confirmed();
+		$operational = $confirmed && ! $issues;
+		if ( $operational ) {
+			$confirmation_status = __( 'Account creation is enabled. Your confirmation is saved and current setup checks pass.', 'sprint-engine' );
+		} elseif ( $issues ) {
+			$confirmation_status = __( 'Account creation is unavailable. Resolve the setup checks before confirming.', 'sprint-engine' );
+		} else {
+			$confirmation_status = __( 'Account creation is not enabled. Review the guide and confirm when ready.', 'sprint-engine' );
+		}
+		$modes = array(
 			'built_in'   => __( 'Sprint Engine registration (recommended)', 'sprint-engine' ),
 			'external'   => __( 'Use an existing registration system', 'sprint-engine' ),
 			'invitation' => __( 'Invitation only — no public registration', 'sprint-engine' ),
@@ -91,7 +125,6 @@ final class ParticipantAccountsAdmin {
 				<noscript><p><?php esc_html_e( 'Choose a mode and open its settings below before saving.', 'sprint-engine' ); ?></p></noscript>
 				<details data-participant-mode="built_in" <?php echo 'built_in' === $config['mode'] ? 'open' : ''; ?>>
 					<summary><?php esc_html_e( 'Sprint Engine registration setup', 'sprint-engine' ); ?></summary>
-					<?php $issues = \ThePath\SprintEngine\Registration\Policy::prerequisites(); ?>
 					<?php
 					if ( $issues ) :
 						?>
@@ -105,15 +138,17 @@ final class ParticipantAccountsAdmin {
 						?>
 						<p><?php esc_html_e( 'WordPress registration, Subscriber, HTTPS and secure storage checks pass.', 'sprint-engine' ); ?></p><?php endif; ?>
 					<p><a href="<?php echo esc_url( admin_url( 'options-general.php' ) ); ?>"><?php esc_html_e( 'Review Settings → General', 'sprint-engine' ); ?></a></p>
-					<fieldset class="notice notice-warning inline">
+					<fieldset class="notice <?php echo $operational ? 'notice-info' : 'notice-warning'; ?> inline">
 						<legend><strong><?php esc_html_e( 'Confirm public account creation', 'sprint-engine' ); ?></strong></legend>
+						<p><strong><?php echo esc_html( $confirmation_status ); ?></strong></p>
 						<input type="hidden" name="<?php echo esc_attr( ParticipantAccounts::OPTION ); ?>[confirmation]" value="0">
-						<p><label><input type="checkbox" aria-describedby="sprint-engine-confirmation-help" name="<?php echo esc_attr( ParticipantAccounts::OPTION ); ?>[confirmation]" value="1" <?php checked( \ThePath\SprintEngine\Registration\Policy::confirmed() ); ?>> <?php esc_html_e( 'I have checked the security guide and confirm this site is ready for public participant accounts.', 'sprint-engine' ); ?></label></p>
+						<p><label><input type="checkbox" aria-describedby="sprint-engine-confirmation-help" name="<?php echo esc_attr( ParticipantAccounts::OPTION ); ?>[confirmation]" value="1" <?php checked( $confirmed ); ?>> <?php esc_html_e( 'I have checked the security guide and confirm this site is ready for public participant accounts.', 'sprint-engine' ); ?></label></p>
 						<p id="sprint-engine-confirmation-help"><?php esc_html_e( 'Confirm HTTPS, protection for every signup route, compatible native-password policies, mail delivery, cache bypass and login protection. This is your confirmation, not an automatic security certification. If your tools require their own approval, verification or account form, use the existing-system mode.', 'sprint-engine' ); ?> <a href="https://github.com/the1path/sprint-engine/blob/main/docs/participant-registration-security.md" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Security setup guide', 'sprint-engine' ); ?></a></p>
 					</fieldset>
 					<input type="hidden" name="<?php echo esc_attr( ParticipantAccounts::OPTION ); ?>[disable_native]" value="0">
 					<p><label><input type="checkbox" data-disable-native name="<?php echo esc_attr( ParticipantAccounts::OPTION ); ?>[disable_native]" value="1" <?php checked( false !== $config['disable_native'] ); ?>> <?php esc_html_e( 'Disable the standard WordPress registration form (recommended)', 'sprint-engine' ); ?></label></p>
 					<p><?php esc_html_e( 'Closes only the standard WordPress form while confirmed built-in registration is operational. Other registration forms remain independent. Invalid setup or deactivation restores native WordPress policy; protect the reopened route. Providers using that native endpoint are also affected.', 'sprint-engine' ); ?></p>
+					<p><strong><?php echo esc_html( \ThePath\SprintEngine\Registration\Policy::native_closed() ? __( 'Standard WordPress registration form: closed by Sprint Engine.', 'sprint-engine' ) : __( 'Standard WordPress registration form: follows WordPress site policy.', 'sprint-engine' ) ); ?></strong></p>
 					<p data-native-warning <?php echo false !== $config['disable_native'] ? 'hidden' : ''; ?>><strong><?php esc_html_e( 'Standard WordPress signup remains accessible under site policy and is outside Sprint Engine’s form-specific abuse controls.', 'sprint-engine' ); ?></strong></p>
 				</details>
 				<details data-participant-mode="external" <?php echo 'external' === $config['mode'] ? 'open' : ''; ?>>

@@ -5,7 +5,8 @@ const args=process.env.SE_TEST_PHP_INI?['-c',process.env.SE_TEST_PHP_INI]:[];
 const run=command=>cp.execFileSync(process.env.SE_TEST_PHP||'php',[...args,'tests/fixtures/participant-registration-commerce.php',command],{encoding:'utf8',env:process.env});
 const inspect=()=>JSON.parse(run('inspect'));
 async function main(){
- run('activate');const setup=JSON.parse(run('setup')),commerce=setup.fixture;control({action:'pro-classifier',enabled:true});reset();
+ control({action:'pro',order:'core-first'});control({action:'pro-policy'});
+ run('activate');const setup=JSON.parse(run('setup')),commerce=setup.fixture;control({action:'pro-classifier',enabled:false});reset();
  const base=origin+new URL(f.open.url).pathname.split('/sprint/')[0],login=base+'/wp-login.php';let r=await request(login+'?action=register',jar());ok(r.status===403,'Production native closure is active during real Woo journeys');
  let guest=jar();r=await request(commerce.myaccount,guest);const nonce=r.html.match(/name="woocommerce-register-nonce"[^>]*value="([^"]+)"/);assert(nonce,'Native Woo My Account nonce');
  r=await post(commerce.myaccount,guest,{email:'myaccount-'+Date.now()+'@example.invalid','woocommerce-register-nonce':nonce[1],register:'Register'});ok(r.status===302,'Actual Woo My Account registration remains available');r=await request(commerce.myaccount,guest);ok(r.html.includes('woocommerce-MyAccount-navigation-link--customer-logout'),'Woo creates its normal authenticated customer account');

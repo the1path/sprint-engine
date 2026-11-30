@@ -24,6 +24,7 @@ async function main(){
  reset();const baseline=control({action:'inspect'}).rows;
  let c=jar(),r=await request(f.open.url,c),data=payload(r.html);
  ok(r.status===200&&/Create your account/.test(r.html)&&!r.html.includes('PRIVATE'),'Eligible guest sees branded form with no private Sprint data');
+ ok(!r.html.includes('After signing in or creating an account')&&!r.html.includes('Return to this Sprint')&&r.html.includes('Forgotten your password?'),'Ordinary native form keeps sign-in/recovery without prominent fallback guidance');
  ok(/private, no-store/.test(r.headers['cache-control'])&&/noindex/.test(r.headers['x-robots-tag']),'Guest registration is private/no-store/noindex');
  ok(Object.keys(fields(r.html)).sort().join('|')===['email','first_name','last_name','password','sprint_engine_action','sprint_engine_registration_token'].sort().join('|'),'Form has only four participant fields and two security/action values');
  ok(!r.html.includes('sprintEngineRunner')&&!r.html.includes('Start Sprint')&&!r.html.includes('wp_rest'),'Guest receives no write nonce, start action or private Runner configuration');
@@ -63,7 +64,7 @@ async function main(){
   const after=control({action:'inspect'}),created=after.users-n;
   if(['deny-registration','kill-before','kill-insert','unpublish-step','reconfirm'].includes(behavior))ok(created===0&&[403,503].includes(r.status),'No account or auth after '+behavior);
   else ok(created===1,'Persisted account retained under '+behavior);
-  if(['reject','suppress'].includes(behavior)){if(r.status===303)r=await request(f.open.url,c);ok(r.html.includes('Your account was created')&&!r.html.includes('Ready to start')&&!r.html.includes('name="password"'),'Incomplete '+behavior+' uses native recovery, never synthetic success');}
+  if(['reject','suppress'].includes(behavior)){if(r.status===303)r=await request(f.open.url,c);ok(r.html.includes('Your account was created')&&!r.html.includes('Ready to start')&&!r.html.includes('name="password"')&&r.html.includes('Return to this Sprint')&&r.html.includes('Forgotten your password?'),'Incomplete '+behavior+' uses native recovery, never synthetic success');}
   if(behavior==='throw-after'){reset();r=await post(f.open.url,c,payload((await request(f.open.url,c)).html,data.email));ok(r.status===409,'Retry after partial account insert cannot recreate account');}
   if(behavior==='unpublish-step'){ok(!r.html.includes('name="password"'),'Fresh readiness check rejects stale Step cache and withdraws signup form');control({action:'repair-steps'});}
  }
@@ -104,7 +105,7 @@ async function main(){
   const input=attacker.locator('input[name=first_name]');await input.focus();ok(await input.evaluate(x=>document.activeElement===x&&!!document.querySelector('label[for="'+x.id+'"]')),'Keyboard focus and native name label are available');await injection.close();
   const admin=await browser.newContext({ignoreHTTPSErrors:true}),adminPage=await admin.newPage(),credentials=JSON.parse(fs.readFileSync(path.join(process.env.SE_TEST_EVIDENCE_DIR,process.env.SE_TEST_LANE+'-admin.json'),'utf8'));
   await adminPage.goto(login);await adminPage.waitForLoadState('networkidle');await adminPage.locator('#user_login').fill(credentials.login);await adminPage.locator('#user_pass').fill(credentials.password);await adminPage.locator('#wp-submit').click();await adminPage.waitForURL(/wp-admin/);
-  const settings=origin+new URL(f.open.url).pathname.split('/sprint/')[0]+'/wp-admin/edit.php?post_type=sprint_engine_sprint&page=sprint-engine-settings';await adminPage.goto(settings);
+  const settings=origin+new URL(f.open.url).pathname.split('/sprint/')[0]+'/wp-admin/edit.php?post_type=sprint_engine_sprint&page=sprint-engine-settings&tab=participant-accounts';await adminPage.goto(settings);
   ok(await adminPage.locator('[data-participant-mode="built_in"]').isVisible()&&!await adminPage.locator('[data-participant-mode="external"]').isVisible(),'Settings progressively show only selected mode');
   await adminPage.locator('input[type=radio][value=external]').check();ok(await adminPage.locator('[data-participant-mode="external"]').isVisible()&&!await adminPage.locator('[data-participant-mode="built_in"]').isVisible(),'Switching modes exposes only relevant fields');
   const registrationDestination=login+'?action=register&campaign=existing',loginDestination=login+'?campaign=signin';await adminPage.locator('#sprint-engine-registration_url').fill(registrationDestination);await adminPage.locator('#sprint-engine-login_url').fill(loginDestination);await adminPage.getByRole('button',{name:'Save participant settings',exact:true}).click();await adminPage.waitForURL(/settings-updated=true/);ok(control({action:'inspect'}).config.mode==='external'&&control({action:'inspect'}).config.registration_url===registrationDestination,'Native Settings API saves selected mode and destination');

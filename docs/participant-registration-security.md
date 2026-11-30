@@ -44,9 +44,10 @@ Sprint Engine cannot certify or replace that system. See the full
    Never cache or log form bodies/cookies/passwords. Test guest/member separation
    with your actual CDN/proxy. Configure reliable WP-Cron if timely removal of
    expired temporary hashes is required; quiet sites can delay physical purge.
-6. **Save explicitly.** Choose Sprint Engine registration in Sprints → Settings,
+6. **Save explicitly.** Choose Sprint Engine registration in Sprints → Settings → Participant Accounts,
    review the checks and tick the security confirmation only after these tests.
-   The highlighted confirmation group is presentation only; saving still requires
+   The confirmation group stays amber while action is required and neutral only
+   when confirmed and objective checks pass; saving still requires
    the same deliberate checkbox and successful prerequisites. It never confirms
    automatically.
    Keep the suggested native-form closure checked unless another integration

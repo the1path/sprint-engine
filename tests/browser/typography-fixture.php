@@ -58,6 +58,9 @@ if ( 'verify' === $mode ) {
 }
 
 switch_theme( $block_theme );
+// Finish the fixture's native theme transition before measuring retained rewrites.
+check_theme_switched();
+flush_rewrite_rules( false );
 if ( ! $modern_theme ) {
     // Exercise a saved global body selection and the WP 6.0 preset syntax.
     $styles_id = WP_Theme_JSON_Resolver::get_user_global_styles_post_id();
@@ -120,7 +123,7 @@ $cookies = static function ( $user ) {
 echo wp_json_encode( array(
     'urls' => $urls + array(
         'dashboard' => DashboardRoutes::url(),
-        'settings' => admin_url( 'edit.php?post_type=sprint_engine_sprint&page=sprint-engine-settings' ),
+        'settings' => admin_url( 'edit.php?post_type=sprint_engine_sprint&page=sprint-engine-settings&tab=branding' ),
         'home' => home_url( '/' ),
     ),
     'admin' => $cookies( 1 ),
