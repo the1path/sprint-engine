@@ -67,10 +67,13 @@ rejected some passwords accepted by embedded signup. SE-031.4.2 uses the exact
 WordPress login representation for new account insertion, verification and
 automatic sign-in. Both the literal and native representations must fit 4,096
 bytes. Use native password recovery for affected accounts from older candidates.
-Integrated, hosting and owner acceptance remain open.
+The merged candidate passed the focused native logout and fresh sign-in
+retest, preserving canonical Ready before Start. Hosting and owner
+acceptance remain open.
 [Installer fix](validation/se-031-4-1-installer-compatibility.md),
-[consolidated Core validation](validation/se-031-4-final-technical-acceptance.md),
-[focused password validation](validation/se-031-4-2-password-compatibility.md).
+[historical standalone validation](validation/se-031-4-final-technical-acceptance.md),
+[focused password validation](validation/se-031-4-2-password-compatibility.md),
+[merged-candidate validation](validation/se-031-4-complete-technical-acceptance.md).
 
 ### Optional Tutorial Sprint (SE-030, unreleased)
 
