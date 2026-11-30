@@ -19,9 +19,10 @@ Sprint Engine cannot certify or replace that system. See the full
    Database drop-ins, transaction/pool/proxy arrangements and untested engines
    require host acceptance or external registration.
    Verify candidate ZIP activation as well: exact WordPress 6.0 with MySQL 8.0.45
-   currently refuses fresh table verification in the unchanged installer. See the
-   [polish validation](validation/se-031-3-1-registration-polish.md) and resolve this
-   separate host/release gate without weakening installer checks.
+   refused fresh table verification in the SE-031.3.1 baseline. The unreleased
+   [installer compatibility candidate](validation/se-031-4-1-installer-compatibility.md)
+   addresses that mismatch while retaining strict proof. Verify the exact candidate
+   and host; published version metadata alone does not identify these changes.
 2. **Check WordPress.** In Settings → General, deliberately permit registration
    and choose standard Subscriber. Do not grant Subscriber extra permissions.
    Core never changes those settings. Built-in is single-site only.

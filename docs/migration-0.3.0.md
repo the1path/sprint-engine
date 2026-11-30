@@ -6,6 +6,14 @@ action from an older tab cannot change a replacement attempt. The built-in
 Runner and My Sprints Dashboard send the required identity. Refresh tabs that
 were open before the upgrade so they load the updated interface and scripts.
 
+Unreleased SE-031.4.1 changes only installer compatibility/verification, retaining
+schema **2** and all existing records. A widthless native `BIGINT UNSIGNED` is
+equivalent only to the owned `BIGINT(20) UNSIGNED` declaration; other type,
+signedness, default/nullability, key and engine differences are still repaired
+through existing additive migration rules or refused. It does not force a
+destructive repair or convert an existing table's engine. See the
+[executed installer matrix](validation/se-031-4-1-installer-compatibility.md).
+
 ## REST requests
 
 The POST paths under `/wp-json/sprint-engine/v1` are unchanged. Use WordPress's

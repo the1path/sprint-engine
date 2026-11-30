@@ -58,9 +58,15 @@ remain unchanged. SE-032 organises the existing settings into native General,
 Participant Accounts and Branding tabs; see [settings validation](validation/se-032-settings-organisation.md). The existing Pro History
 retention/table-definition failure remains an **outstanding SE-031.4 release
 acceptance investigation**, including unchanged-baseline reproduction; its
-assertion is not suppressed. Floor Journey native autosave and fresh
-WP 6.0/MySQL 8 activation (`dbDelta` display-width churn) also remain open;
+assertion is not suppressed. Floor Journey native autosave remains open. Fresh
+WP 6.0/MySQL 8 activation (`dbDelta` display-width churn) was also recorded;
 see [SE-031.3.1 evidence](validation/se-031-3-1-registration-polish.md).
+The owner reports all SE-032 staging checks passed (issue #36); this is owner
+acceptance, not full release certification. The separately reviewed
+[SE-031.4.1 installer candidate](validation/se-031-4-1-installer-compatibility.md)
+addresses the integer representation mismatch with metadata-driven owned SQL and
+strict live schema verification. No schema/version bump or global WordPress patch
+is involved; published artifacts and earlier evidence remain unchanged.
 Core 0.4.0 release preparation is a separate gate
 after adapter, full acceptance and owner approval. Feature freeze otherwise remains.
 
@@ -878,6 +884,14 @@ These tests are separate from the general regression
 command, like tutorial lifecycle tests. The committed browser test and guarded
 fixtures are documented in SE-031.3 validation. Neither tests nor fixture flags
 belong in the runtime package or an ordinary site.
+
+`composer test:installer` separately runs the SE-031.4.1 native MySQL/MariaDB
+schema/negative/concurrency tests against an activated, marked disposable site.
+It requires the existing registration-harness guard and `proc_open`. The separate
+`installer-permissions.php` suite also requires `SE_TEST_DB_ADMIN=yes` and a
+disposable SQL administrator to create/remove test accounts. These destructive
+fixture tests must not run on ordinary sites or SQLite. See
+[installer validation and setup](validation/se-031-4-1-installer-compatibility.md).
 
 ```sh
 composer install

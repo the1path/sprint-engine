@@ -41,6 +41,9 @@ guidance and validation evidence.
 
 ## Implementation and validation records
 
+- [SE-031.4.1 installer compatibility](validation/se-031-4-1-installer-compatibility.md):
+  actual MySQL/MariaDB fresh installation, schema proof, migration and recovery.
+
 Reports in `validation/` record what was tested for each ticket at that time.
 Unrun checks and historical release stages remain evidence of those tickets;
 they do not describe the current publication status. Hosting and customer names

@@ -1,0 +1,325 @@
+{
+  "ticket": "SE-031.4.1 / #36",
+  "date": "2026-11-30",
+  "base": "28cab94e4253164c6fb68156d42a9877a0914b6d",
+  "branch": "codex/se-031-4-1-installer-compatibility",
+  "status": "Unreleased; draft/owner review required",
+  "baseline": {
+    "wordpress": "6.0",
+    "php": "8.0.30",
+    "server": "8.0.45",
+    "markers_before": {
+      "schema": false,
+      "version": false
+    },
+    "markers_after": {
+      "schema": false,
+      "version": false,
+      "failed": true
+    },
+    "message": "Sprint Engine could not install its tables. Ask your administrator to check database permissions, then reactivate the plugin.",
+    "raw_plan": {
+      "ix36_sprint_engine_enrolments.id": "Changed type of ix36_sprint_engine_enrolments.id from bigint unsigned to bigint(20) unsigned",
+      "ix36_sprint_engine_enrolments.user_id": "Changed type of ix36_sprint_engine_enrolments.user_id from bigint unsigned to bigint(20) unsigned",
+      "ix36_sprint_engine_enrolments.sprint_id": "Changed type of ix36_sprint_engine_enrolments.sprint_id from bigint unsigned to bigint(20) unsigned",
+      "ix36_sprint_engine_enrolments.attempt_number": "Changed type of ix36_sprint_engine_enrolments.attempt_number from bigint unsigned to bigint(20) unsigned",
+      "ix36_sprint_engine_enrolments.current_step_id": "Changed type of ix36_sprint_engine_enrolments.current_step_id from bigint unsigned to bigint(20) unsigned"
+    },
+    "native_bigint_types": {
+      "id": "bigint unsigned",
+      "user_id": "bigint unsigned",
+      "sprint_id": "bigint unsigned",
+      "attempt_number": "bigint unsigned",
+      "current_step_id": "bigint unsigned"
+    },
+    "logical_enrolment_columns_unchanged": true,
+    "logical_enrolment_indexes_unchanged": true
+  },
+  "lanes": {
+    "current": {
+      "wordpress": "7.1.5",
+      "php": "8.3.36",
+      "server": "10.11.11-MariaDB",
+      "markers": {
+        "schema": "2",
+        "version": "0.3.0",
+        "failed": false
+      },
+      "suites": {
+        "foundation": 46,
+        "installer": 60,
+        "installer-permissions": 6,
+        "installer-concurrency": 7,
+        "migration": 43,
+        "tutorial": 164,
+        "progress": 145,
+        "attempts": 51,
+        "mid-sprint-restart": 53,
+        "attempt-history": 82,
+        "step-change-recovery": 145,
+        "runner": 305,
+        "rest": 120,
+        "settings": 41,
+        "participant-access": 289,
+        "participant-registration": 267,
+        "participant-registration-database": 48,
+        "participant-registration-usernames": 33
+      },
+      "browser": 5,
+      "tables": {
+        "ix36_sprint_engine_enrolments": {
+          "native_bigint_types": {
+            "id": "bigint(20) unsigned",
+            "user_id": "bigint(20) unsigned",
+            "sprint_id": "bigint(20) unsigned",
+            "attempt_number": "bigint(20) unsigned",
+            "current_step_id": "bigint(20) unsigned"
+          },
+          "logical_columns_sha256": "f4a6a432b6279c675b75c9fbedf4cd98bdda33f387f2939b92e7c41b4b0f2d22",
+          "logical_indexes_sha256": "6b883d2780cdd7e1456db58e81100ff61dc48a993ac2ec2ad48beb5fc4e4e9bc",
+          "engine": "InnoDB",
+          "effective_plan": [],
+          "raw_plan_count": 0,
+          "live_verified": true
+        },
+        "ix36_sprint_engine_step_progress": {
+          "native_bigint_types": {
+            "id": "bigint(20) unsigned",
+            "user_id": "bigint(20) unsigned",
+            "sprint_id": "bigint(20) unsigned",
+            "attempt_number": "bigint(20) unsigned",
+            "step_id": "bigint(20) unsigned"
+          },
+          "logical_columns_sha256": "388c175602d7c2d97a18d06532599b21778bc6f310b7ec995e40830e74f52e44",
+          "logical_indexes_sha256": "197247ab733c3ed882a999814a3c4a2a479c790922470592038e5e856625150f",
+          "engine": "InnoDB",
+          "effective_plan": [],
+          "raw_plan_count": 0,
+          "live_verified": true
+        }
+      }
+    },
+    "floor": {
+      "wordpress": "6.0",
+      "php": "8.0.30",
+      "server": "10.11.11-MariaDB",
+      "markers": {
+        "schema": "2",
+        "version": "0.3.0",
+        "failed": false
+      },
+      "suites": {
+        "foundation": 46,
+        "installer": 60,
+        "installer-permissions": 6,
+        "installer-concurrency": 7,
+        "migration": 43,
+        "tutorial": 164,
+        "progress": 145,
+        "attempts": 51,
+        "mid-sprint-restart": 53,
+        "attempt-history": 82,
+        "step-change-recovery": 145,
+        "runner": 305,
+        "rest": 120,
+        "settings": 41,
+        "participant-access": 289,
+        "participant-registration": 267,
+        "participant-registration-database": 48,
+        "participant-registration-usernames": 33
+      },
+      "browser": 5,
+      "tables": {
+        "ix36_sprint_engine_enrolments": {
+          "native_bigint_types": {
+            "id": "bigint(20) unsigned",
+            "user_id": "bigint(20) unsigned",
+            "sprint_id": "bigint(20) unsigned",
+            "attempt_number": "bigint(20) unsigned",
+            "current_step_id": "bigint(20) unsigned"
+          },
+          "logical_columns_sha256": "f4a6a432b6279c675b75c9fbedf4cd98bdda33f387f2939b92e7c41b4b0f2d22",
+          "logical_indexes_sha256": "6b883d2780cdd7e1456db58e81100ff61dc48a993ac2ec2ad48beb5fc4e4e9bc",
+          "engine": "InnoDB",
+          "effective_plan": [],
+          "raw_plan_count": 0,
+          "live_verified": true
+        },
+        "ix36_sprint_engine_step_progress": {
+          "native_bigint_types": {
+            "id": "bigint(20) unsigned",
+            "user_id": "bigint(20) unsigned",
+            "sprint_id": "bigint(20) unsigned",
+            "attempt_number": "bigint(20) unsigned",
+            "step_id": "bigint(20) unsigned"
+          },
+          "logical_columns_sha256": "388c175602d7c2d97a18d06532599b21778bc6f310b7ec995e40830e74f52e44",
+          "logical_indexes_sha256": "197247ab733c3ed882a999814a3c4a2a479c790922470592038e5e856625150f",
+          "engine": "InnoDB",
+          "effective_plan": [],
+          "raw_plan_count": 0,
+          "live_verified": true
+        }
+      }
+    },
+    "mysql": {
+      "wordpress": "7.1.5",
+      "php": "8.3.36",
+      "server": "8.0.45",
+      "markers": {
+        "schema": "2",
+        "version": "0.3.0",
+        "failed": false
+      },
+      "suites": {
+        "foundation": 46,
+        "installer": 60,
+        "installer-permissions": 6,
+        "installer-concurrency": 7,
+        "migration": 43,
+        "tutorial": 164,
+        "progress": 145,
+        "attempts": 51,
+        "mid-sprint-restart": 53,
+        "attempt-history": 82,
+        "step-change-recovery": 145,
+        "runner": 305,
+        "rest": 120,
+        "settings": 41,
+        "participant-access": 289,
+        "participant-registration": 267,
+        "participant-registration-database": 48,
+        "participant-registration-usernames": 33
+      },
+      "browser": 5,
+      "tables": {
+        "ix36_sprint_engine_enrolments": {
+          "native_bigint_types": {
+            "id": "bigint unsigned",
+            "user_id": "bigint unsigned",
+            "sprint_id": "bigint unsigned",
+            "attempt_number": "bigint unsigned",
+            "current_step_id": "bigint unsigned"
+          },
+          "logical_columns_sha256": "f4a6a432b6279c675b75c9fbedf4cd98bdda33f387f2939b92e7c41b4b0f2d22",
+          "logical_indexes_sha256": "6b883d2780cdd7e1456db58e81100ff61dc48a993ac2ec2ad48beb5fc4e4e9bc",
+          "engine": "InnoDB",
+          "effective_plan": [],
+          "raw_plan_count": 0,
+          "live_verified": true
+        },
+        "ix36_sprint_engine_step_progress": {
+          "native_bigint_types": {
+            "id": "bigint unsigned",
+            "user_id": "bigint unsigned",
+            "sprint_id": "bigint unsigned",
+            "attempt_number": "bigint unsigned",
+            "step_id": "bigint unsigned"
+          },
+          "logical_columns_sha256": "388c175602d7c2d97a18d06532599b21778bc6f310b7ec995e40830e74f52e44",
+          "logical_indexes_sha256": "197247ab733c3ed882a999814a3c4a2a479c790922470592038e5e856625150f",
+          "engine": "InnoDB",
+          "effective_plan": [],
+          "raw_plan_count": 0,
+          "live_verified": true
+        }
+      }
+    },
+    "mysql-floor": {
+      "wordpress": "6.0",
+      "php": "8.0.30",
+      "server": "8.0.45",
+      "markers": {
+        "schema": "2",
+        "version": "0.3.0",
+        "failed": false
+      },
+      "suites": {
+        "foundation": 46,
+        "installer": 60,
+        "installer-permissions": 6,
+        "installer-concurrency": 7,
+        "migration": 43,
+        "tutorial": 164,
+        "progress": 145,
+        "attempts": 51,
+        "mid-sprint-restart": 53,
+        "attempt-history": 82,
+        "step-change-recovery": 145,
+        "runner": 305,
+        "rest": 120,
+        "settings": 41,
+        "participant-access": 289,
+        "participant-registration": 267,
+        "participant-registration-database": 48,
+        "participant-registration-usernames": 33
+      },
+      "browser": 5,
+      "tables": {
+        "ix36_sprint_engine_enrolments": {
+          "native_bigint_types": {
+            "id": "bigint unsigned",
+            "user_id": "bigint unsigned",
+            "sprint_id": "bigint unsigned",
+            "attempt_number": "bigint unsigned",
+            "current_step_id": "bigint unsigned"
+          },
+          "logical_columns_sha256": "f4a6a432b6279c675b75c9fbedf4cd98bdda33f387f2939b92e7c41b4b0f2d22",
+          "logical_indexes_sha256": "6b883d2780cdd7e1456db58e81100ff61dc48a993ac2ec2ad48beb5fc4e4e9bc",
+          "engine": "InnoDB",
+          "effective_plan": [],
+          "raw_plan_count": 5,
+          "live_verified": true
+        },
+        "ix36_sprint_engine_step_progress": {
+          "native_bigint_types": {
+            "id": "bigint unsigned",
+            "user_id": "bigint unsigned",
+            "sprint_id": "bigint unsigned",
+            "attempt_number": "bigint unsigned",
+            "step_id": "bigint unsigned"
+          },
+          "logical_columns_sha256": "388c175602d7c2d97a18d06532599b21778bc6f310b7ec995e40830e74f52e44",
+          "logical_indexes_sha256": "197247ab733c3ed882a999814a3c4a2a479c790922470592038e5e856625150f",
+          "engine": "InnoDB",
+          "effective_plan": [],
+          "raw_plan_count": 5,
+          "live_verified": true
+        }
+      }
+    }
+  },
+  "owner_acceptance": {
+    "ticket": "SE-032",
+    "source": "Owner-reported all staging checks passed in issue #36",
+    "independent_full_release_certification": false
+  },
+  "static": {
+    "phpcs": "PASS",
+    "php_lint": [
+      "8.0.30",
+      "8.3.36"
+    ],
+    "javascript_tests": 43,
+    "assets": 19,
+    "release_metadata": "PASS",
+    "runtime_package_files": 96,
+    "diff_check": "PASS"
+  },
+  "observed_test_limit": {
+    "floor_registration_first_run": "Peer fixed-window assertion crossed UTC 12:20:00; stored expiry groups spanned the 600-second boundary. Unmodified suite rerun passed 267 assertions; rate/security code unchanged.",
+    "tutorial_fixture": "Pretty permalinks configured in fresh fixtures; original link assertions retained.",
+    "concurrent_fixture": "Child bootstrap caches cleared after fixture/barrier marker changes; production cache behavior unchanged."
+  },
+  "remaining_gates": [
+    "Separate Pro History retention/table-definition and floor Journey autosave investigations; not rerun or suppressed here",
+    "Full production host/security/CDN/cache/mail/commerce acceptance and intermittent verification fresh/aged-form retest",
+    "WordPress 7.2, Tutorial owner acceptance and separately approved listing/readme/screenshots/version/package release preparation"
+  ],
+  "not_run": [
+    "MySQL 8.4 or other database/PHP/WordPress versions beyond stated four combinations",
+    "Database drop-ins, proxies, persistent pools, multiwriter, official SQLite integration",
+    "Production deployment, mail delivery, CDN/cache/security providers, sustained load, live commerce",
+    "Full independent third-party/Pro regression or private installer remediation"
+  ]
+}

@@ -31,7 +31,11 @@ final class Installer {
 		try {
 			\ThePath\SprintEngine\Tutorial\Onboarding::prepare_install();
 			foreach ( Migrations::version_two() as $table => $sql ) {
-				dbDelta( $sql );
+				$effective = Schema::compatible_sql( $table, $sql );
+				if ( false === $effective ) {
+					return $this->failed();
+				}
+				dbDelta( $effective );
 				if ( $wpdb->last_error ) {
 					return $this->failed();
 				}
@@ -42,7 +46,8 @@ final class Installer {
 				}
 				// A later successful ALTER can clear last_error after an earlier failure.
 				// Require an empty dry-run plan before marking the schema installed.
-				if ( array() !== dbDelta( $sql, false ) || $wpdb->last_error ) {
+				$effective = Schema::compatible_sql( $table, $sql );
+				if ( false === $effective || array() !== dbDelta( $effective, false ) || $wpdb->last_error || ! Schema::verify( $table, $sql ) ) {
 					return $this->failed();
 				}
 				// dbDelta's dry run does not compare every column attribute, such as nullability.
