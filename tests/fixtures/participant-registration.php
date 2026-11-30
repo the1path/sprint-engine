@@ -46,8 +46,23 @@ if ('deactivate'===$action) deactivate_plugins('sprint-engine/sprint-engine.php'
 if ('activate'===$action) activate_plugin('sprint-engine/sprint-engine.php');
 if ('expire'===$action) { $s=json_decode(get_option(StateStore::OPTION),true);foreach($s['entries'] as &$entry)$entry['expires']=time()-1;unset($entry);update_option(StateStore::OPTION,wp_json_encode($s),false); }
 if ('repair-steps'===$action) wp_update_post(array('ID'=>(int)get_option('se0313_fixtures')['open']['step'],'post_status'=>'publish'));
+if ('password-fixture'===$action) {
+ // Native-compatible or pre-fix hash, solely for regression of existing users.
+ if (!str_ends_with($input['email'],'@example.invalid')) exit(4);
+ $id=wp_insert_user(array('user_login'=>'password_fixture_'.bin2hex(random_bytes(8)),'user_email'=>$input['email'],'user_pass'=>$input['legacy']?$input['password']:wp_slash($input['password']),'role'=>'subscriber'));
+ if (is_wp_error($id)) exit(5);
+}
+if ('logout-url'===$action) {
+ // Generate the native nonce for the real session. The browser still performs logout.
+ $_COOKIE[LOGGED_IN_COOKIE]=$input['cookie'];
+ $id=wp_validate_auth_cookie($input['cookie'],'logged_in');
+ if (!$id) exit(6);
+ wp_set_current_user($id);
+ echo wp_json_encode(array('url'=>html_entity_decode(wp_logout_url(get_option('se0313_fixtures')['open']['url']),ENT_QUOTES)));
+ exit;
+}
 $fixtures=get_option('se0313_fixtures');$users=(int)$wpdb->get_var("SELECT COUNT(*) FROM $wpdb->users");
 $rows=array();foreach(array('sprint_engine_enrolments','sprint_engine_step_progress') as $table)$rows[$table]=$wpdb->get_results("SELECT * FROM {$wpdb->prefix}{$table} ORDER BY 1",ARRAY_A);
 $out=array('fixtures'=>$fixtures,'users'=>$users,'rows'=>$rows,'operational'=>Policy::operational(),'closed'=>Policy::native_closed(),'config'=>Accounts::get(),'gate_log'=>'gate-calls-'.hash('sha256',DB_NAME).'.log','lock_signal'=>'registration-held-'.hash('sha256',DB_NAME),'wp'=>$wp_version,'php'=>PHP_VERSION,'db'=>$wpdb->db_version());
-if(isset($input['email'])){$u=get_user_by('email',$input['email']);$out['user']=$u?array('id'=>$u->ID,'login'=>$u->user_login,'roles'=>$u->roles,'first_name'=>get_user_meta($u->ID,'first_name',true),'last_name'=>get_user_meta($u->ID,'last_name',true),'password_ok'=>isset($input['password'])&&wp_check_password($input['password'],$u->user_pass,$u->ID)):null;}
+if(isset($input['email'])){$u=get_user_by('email',$input['email']);$out['user']=$u?array('id'=>$u->ID,'login'=>$u->user_login,'roles'=>$u->roles,'first_name'=>get_user_meta($u->ID,'first_name',true),'last_name'=>get_user_meta($u->ID,'last_name',true),'password_ok'=>isset($input['password'])&&wp_check_password(wp_slash($input['password']),$u->user_pass,$u->ID)):null;}
 echo wp_json_encode($out);

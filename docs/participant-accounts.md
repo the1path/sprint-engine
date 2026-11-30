@@ -61,10 +61,21 @@ An eligible guest follows a canonical Sprint URL and enters first name, last nam
 email and chosen password. Names accept international Unicode, trim surrounding
 whitespace and reject blank, control, markup, structured or overlong values
 (100 Unicode characters / 400 bytes each). Email uses native WordPress validation
-and the 100-byte users-table boundary. Passwords require 12 Unicode characters,
-at most 4,096 bytes, valid UTF-8, no ASCII controls or leading/trailing native-trim
-whitespace. Credentials are never silently truncated or altered. Password-manager
-autocomplete and paste remain native; the form works without JavaScript.
+and the 100-byte users-table boundary. Passwords require at least 12 Unicode
+characters, valid UTF-8 and no ASCII controls or leading/trailing native-trim
+whitespace. Both the entered password and its WordPress login representation
+must fit 4,096 bytes. Quotes and backslashes take extra bytes in that
+representation. If it exceeds the limit, the form asks for a shorter password
+before creating an account. Password-manager autocomplete and paste remain
+native, and the form works without JavaScript.
+
+After validating the literal password, Core applies WordPress's browser-login
+escaping once. Native insertion, both hash checks and automatic sign-in receive
+those same request-local bytes. Participants use the password they entered for
+ordinary WordPress and WooCommerce browser login. If an older pre-release account
+could sign up but cannot sign in with its original punctuation, use the site's
+native password recovery. Recovery retains the same account and Sprint history.
+See the [password compatibility evidence](validation/se-031-4-2-password-compatibility.md).
 
 Core generates a hidden, readable login from names for new accounts only: native
 accent removal with a fixed locale, strict username sanitization and lowercase

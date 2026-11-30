@@ -1,5 +1,11 @@
 # Planned Core release notes
 
+SE-031.4.2 (unreleased) makes new embedded signup passwords with quotes and
+backslashes work with fresh native WordPress and WooCommerce login. The form
+checks WordPress's 4,096-byte limit before creating an account. Use native
+password recovery for affected accounts created by earlier pre-release builds.
+[Password compatibility validation](validation/se-031-4-2-password-compatibility.md).
+
 SE-031.4.1 (unreleased) normalizes only the owned `BIGINT(20) UNSIGNED` declaration
 when native metadata reports equivalent widthless `BIGINT UNSIGNED`. Repeat
 `dbDelta` proof remains mandatory, with independent column/index/InnoDB checks.

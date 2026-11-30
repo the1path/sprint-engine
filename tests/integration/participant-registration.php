@@ -20,7 +20,8 @@ $checks=0;
 function registration_check($ok,$label){global $checks;if(!$ok)throw new RuntimeException($label);++$checks;echo "PASS: $label\n";}
 function registration_values($email=null,$password=null){return array('first_name'=>"Élodie O'Connor",'last_name'=>'李 أحمد','email'=>$email??('synthetic-'.bin2hex(random_bytes(8)).'@example.invalid'),'password'=>$password??"Native-'\\-🔒-correct-password");}
 function registration_create($values,$eligible=null,$token=null,$browser=null,$peer='192.0.2.1',$errors=array()){
- return (new AccountService())->create($values,$token??bin2hex(random_bytes(16)),$browser??bin2hex(random_bytes(32)),$peer,$errors,$eligible??static fn()=>Policy::operational());
+ $validated=Input::validate($values);
+ return (new AccountService())->create($validated['values'],$token??bin2hex(random_bytes(16)),$browser??bin2hex(random_bytes(32)),$peer,$errors+$validated['errors'],$eligible??static fn()=>Policy::operational());
 }
 function registration_confirm(){update_option(Accounts::OPTION,Accounts::sanitize(array('mode'=>'built_in','registration_url'=>'','login_url'=>'','disable_native'=>'1','confirmation'=>'1')),false);}
 function registration_reset_state(){Maintenance::deactivate();registration_confirm();}
@@ -41,26 +42,28 @@ update_option('users_can_register',1);registration_confirm();
 
 foreach(array(" Élodie O'Connor ",'李 أحمد','Nguyễn','किरण','A\\B',str_repeat('界',100),str_repeat('𐐀',100)) as $name){$v=registration_values();$v['first_name']=$name;$r=Input::validate($v);registration_check(!$r['errors']&&trim($name)===$r['values']['first_name'],'International name accepted without alphabet restriction');}
 foreach(array(''," \u{2003} ","A\nB",'<b>A</b>',str_repeat('界',101),str_repeat('𐐀',101),"A\0B",array('structured')) as $name){$v=registration_values();$v['first_name']=$name;registration_check(isset(Input::validate($v)['errors']['first_name']),'Blank, control, markup, overlong or structured name rejected');}
-foreach(array('tiny',' leading-password','trailing-password ',"control\tpassword",str_repeat('a',4097),"invalid-utf8-\xff",array('structured')) as $password){$v=registration_values(null,$password);registration_check(isset(Input::validate($v)['errors']['password']),'Unsafe/unsupported password rejected without transformation');}
+foreach(array('tiny',' leading-password','trailing-password ',"control\tpassword",str_repeat('a',4097),"invalid-utf8-\xff",array('structured'),str_repeat('a',4095)."'") as $password){$v=registration_values(null,$password);registration_check(isset(Input::validate($v)['errors']['password']),'Unsafe/unsupported password rejected without transformation');}
 foreach(array('native@example.invalid',str_repeat('a',64).'@'.str_repeat('b',20).'.invalid') as $email){$v=registration_values($email);registration_check(!Input::validate($v)['errors'],'Native valid email fits users-table width');}
 foreach(array('no-at-sign','bad+<tag>@example.invalid',str_repeat('a',90).'@example.invalid',array('structured')) as $email){$v=registration_values();$v['email']=$email;registration_check(isset(Input::validate($v)['errors']['email']),'Invalid/overlong/structured email rejected');}
 
 $native_calls=array();$listener=static function()use(&$native_calls){$native_calls[]=current_filter();};
 foreach(array('user_registration_email','register_post','registration_errors','user_register') as $hook)add_filter($hook,static function($value=null)use($listener){$listener();return $value;},10,1);
 wp_set_current_user(0);
-foreach(array("Native-'\\-🔒-correct-password",str_repeat('a',4096),str_repeat('界',1365).'x',str_repeat('𐐀',1024)) as $password){
+$passwords=array("Native-'\\-🔒-correct-password",str_repeat('a',4096),str_repeat('界',1365).'x',str_repeat('𐐀',1024),str_repeat('a',4094)."'");
+foreach($passwords as $password){
  $v=registration_values(null,$password);$before=(int)$wpdb->get_var("SELECT COUNT(*) FROM $wpdb->users");$id=registration_create($v);
+ $native_password=wp_slash($password);
  registration_check(is_int($id)&&$id>1,'Native account inserted for exact supported password byte boundary');
  $u=get_userdata($id);registration_check($u->user_email===$v['email']&&get_user_meta($id,'first_name',true)===$v['first_name']&&get_user_meta($id,'last_name',true)===$v['last_name'],'Native names, accents, apostrophes and email preserved exactly');
  registration_check(array('subscriber')===$u->roles&&$u->has_cap('read')&&!$u->has_cap('edit_posts'),'New identity is explicitly safe Subscriber');
- registration_check(wp_check_password($password,$u->user_pass,$id)&&!wp_check_password($password.'x',$u->user_pass,$id),'Native hash preserves entire password bytes without truncation');
- $signed=wp_signon(array('user_login'=>$v['email'],'user_password'=>$password,'remember'=>false));registration_check($signed instanceof WP_User&&$signed->ID===$id,'Native email wp_signon accepts identical credential');
+ registration_check(wp_check_password($native_password,$u->user_pass,$id)&&!wp_check_password(substr($native_password,0,-1).'!',$u->user_pass,$id)&&($native_password===$password||!wp_check_password($password,$u->user_pass,$id)),'Hash accepts only the exact native representation');
+ $signed=wp_signon(array('user_login'=>$v['email'],'user_password'=>$native_password,'remember'=>false));registration_check($signed instanceof WP_User&&$signed->ID===$id,'Native email wp_signon accepts identical credential');
  registration_check(!is_user_logged_in(),'wp_signon does not fabricate a current-request identity');
  $reset=get_password_reset_key($u);registration_check(is_string($reset)&&check_password_reset_key($reset,$u->user_login) instanceof WP_User,'Native reset key lifecycle works');
  reset_password($u,'Synthetic-reset-password-31!');registration_check(wp_authenticate($v['email'],'Synthetic-reset-password-31!') instanceof WP_User,'Native reset and subsequent email authentication work');
  registration_check($before+1===(int)$wpdb->get_var("SELECT COUNT(*) FROM $wpdb->users"),'Exactly one account created');
 }
-registration_check(count(array_filter($native_calls,static fn($v)=>'user_register'===$v))===4,'Native creation lifecycle fires once per account');
+registration_check(count(array_filter($native_calls,static fn($v)=>'user_register'===$v))===count($passwords),'Native creation lifecycle fires once per account');
 registration_check(!has_filter('send_auth_cookies')&&!is_user_logged_in(),'No direct auth or bypass filter installed');
 foreach(array('user_registration_email','register_post','registration_errors','user_register') as $hook)remove_all_filters($hook,10);
 
@@ -73,6 +76,19 @@ $denied=registration_create(registration_values());registration_check(is_wp_erro
 $email_filter=static fn()=> 'native-filtered-'.bin2hex(random_bytes(6)).'@example.invalid';add_filter('user_registration_email',$email_filter);$filtered=registration_create(registration_values());registration_check(is_int($filtered)&&str_starts_with(get_userdata($filtered)->user_email,'native-filtered-'),'Native filtered final email is revalidated and used');remove_filter('user_registration_email',$email_filter);
 $bad_email=static fn()=> array('invalid');add_filter('user_registration_email',$bad_email);registration_check(is_wp_error(registration_create(registration_values())),'Malformed filtered identity fails safely');remove_filter('user_registration_email',$bad_email);
 $change=static function($data){$data['user_email']='unexpected@example.invalid';return $data;};add_filter('wp_pre_insert_user_data',$change,20);$before=(int)$wpdb->get_var("SELECT COUNT(*) FROM $wpdb->users");registration_check(is_wp_error(registration_create(registration_values()))&&$before===(int)$wpdb->get_var("SELECT COUNT(*) FROM $wpdb->users"),'Permanent final-data guard blocks altered identity before insert');remove_filter('wp_pre_insert_user_data',$change,20);
+$raw_password=registration_values()['password'];
+$raw_hash=wp_hash_password($raw_password);
+$change_password=static function($data)use($raw_hash){$data['user_pass']=$raw_hash;return $data;};
+add_filter('wp_pre_insert_user_data',$change_password,20);
+try {
+ registration_check(is_wp_error(registration_create(registration_values(null,$raw_password)))&&$before===(int)$wpdb->get_var("SELECT COUNT(*) FROM $wpdb->users"),'Final-data guard rejects hash of literal rather than native credential before insertion');
+} finally {remove_filter('wp_pre_insert_user_data',$change_password,20);}
+$replace_after_insert=static function($id)use($raw_password){wp_set_password($raw_password,$id);};
+add_action('user_register',$replace_after_insert);
+try {
+ $v=registration_values(null,$raw_password);$result=registration_create($v);$stored=get_user_by('email',$v['email']);
+ registration_check(is_wp_error($result)&&$stored&&!is_user_logged_in(),'Readback guard declines sign-in after a native hook replaces the hash and retains the account');
+} finally {remove_action('user_register',$replace_after_insert);}
 $elevate=static function($id){$u=new WP_User($id);$u->add_cap('edit_posts');};add_action('user_register',$elevate);$v=registration_values();$denied=registration_create($v);registration_check(is_wp_error($denied)&&email_exists($v['email'])&&!is_user_logged_in(),'Unexpected post-insert privilege retains account but denies authentication');remove_action('user_register',$elevate);
 registration_check(is_wp_error(registration_create(registration_values(),static fn()=>false)),'Final eligibility denial prevents creation');
 $before=(int)$wpdb->get_var("SELECT COUNT(*) FROM $wpdb->users");$bad=registration_create(registration_values(),null,null,null,'192.0.2.2',array('first_name'=>'Safe error'));registration_check(is_wp_error($bad)&&$before===(int)$wpdb->get_var("SELECT COUNT(*) FROM $wpdb->users"),'Input failures reserve budget without creating account');

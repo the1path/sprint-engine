@@ -41,6 +41,8 @@ guidance and validation evidence.
 
 ## Implementation and validation records
 
+- [SE-031.4.2 native password compatibility](validation/se-031-4-2-password-compatibility.md):
+  fresh login, recovery, native length limits and focused regression evidence.
 - [SE-031.4.1 installer compatibility](validation/se-031-4-1-installer-compatibility.md):
   actual MySQL/MariaDB fresh installation, schema proof, migration and recovery.
 
