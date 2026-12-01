@@ -19,8 +19,10 @@ and bodies, stages, Task modes, Launchable setting and four completion
 paragraphs match the source. The comparison also covers the blank excerpts,
 unset Sprint duration and Step estimates, blank CTA fields and absence of
 featured media. Step 1 retains its nested bullet list, inline bold, line breaks
-and trailing empty paragraph. The edited copy retains Step 2's reference to
-**Recommended next Sprint**. That panel is supplied by Pro when present.
+and trailing empty paragraph. At owner review, Step 2's Meta Boxes guidance
+was corrected to list the three Core panels and say that **Recommended next Sprint**
+appears when Sprint Engine Pro is installed. The expected fixture includes this
+owner-approved correction and preserves the emphasis on all four panel names.
 
 The three saved internal links resolve to the destination site's WordPress
 admin, Add New Sprint screen and My Sprints route. The link labels and
@@ -48,7 +50,12 @@ administrator-only access, rollback after partial writes and a failed commit,
 concurrent opt-ins, and sentinel edits surviving repeat install, upgrade and
 restore.
 
-Chromium 158 passed on both WordPress/PHP pairs. It used the native Welcome and
+The owner-review correction passed the same 145 assertions on both pairs,
+including the exact Step 2 block markup and inline emphasis. PHP lint passed on
+both PHP versions, and the changed content file passed PHPCS.
+
+For the original candidate, Chromium 158 passed on both WordPress/PHP pairs.
+It used the native Welcome and
 Settings flow to opt in, compared the rendered introduction and all six Steps
 with the source, followed the three new-tab links, and checked the completion
 message and empty CTA. It covered resume, restart, guest and member denial, and
