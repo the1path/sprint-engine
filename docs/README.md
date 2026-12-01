@@ -2,10 +2,9 @@
 
 Core **0.3.0** is the published WordPress.org release. See the
 [historical candidate validation](validation/se-026-1-release-0.3.0.md).
-SE-028, SE-029, SE-030, SE-031.2/3/3.1 and SE-032 are unreleased source changes and require separate publication
-authorisation. The root [README](../README.md)
-introduces the product and installation. This directory preserves technical
-guidance and validation evidence.
+SE-034 prepares the Core **0.4.0** candidate for review. The root
+[README](../README.md) introduces the product and installation. This directory
+preserves technical guidance and validation evidence.
 
 - [Development guide](development.md): authoring, service boundaries, attempts,
   Dashboard, REST integration, branding, installation and test commands.
@@ -16,7 +15,8 @@ guidance and validation evidence.
   current feature list or a commitment to future release versions.
 - [AGENTS.md](../AGENTS.md): engineering conventions and ticket workflow.
 - [Tutorial marker contract](tutorial-marker-contract.md): Core/PRO-018 access and discovery rules.
-- [Planned release notes](release-notes-next.md): source changes awaiting release approval.
+- [Core 0.4.0 preparation archive](release-notes-next.md) and
+  [release validation and handoff](validation/se-034-release-0.4.0.md).
 - [SE-031 participant registration discovery](discovery/se-031-participant-registration.md):
   account/access journey research and proposed tickets for owner review; no runtime
   implementation or release authorisation. Includes the archived issue specification.

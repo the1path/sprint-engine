@@ -1,0 +1,43 @@
+Sprint Engine — previous releases
+
+= 0.3.0 =
+
+* Preview Steps in the block editor, including draft Steps and Steps in unpublished Sprints.
+* Use your website font, the system default or one of five locally hosted fonts.
+* Return to the website from the Sprint Runner and My Sprints using the linked logo or the Back to website link.
+* Restart an in-progress Sprint while preserving previous attempts.
+* Resume at the next incomplete Step when a Sprint's Steps are added, removed or reordered.
+* Add Dashboard and completion hooks for integrations.
+* Breaking integration change: Complete Step and Restart now require the displayed attempt ID in custom REST and PHP calls. This protects newer attempts from actions sent by stale tabs.
+* Keep database schema 2. Existing installations require no data migration.
+
+= 0.2.2 =
+
+* Add extension hooks for completed Sprint actions and completed Dashboard cards.
+* Add presentation hooks for access-denied Runner screens.
+* Allow extensions to opt into a public access screen with a Login link for eligible Sprints.
+* Preserve existing login, progress and access-control behaviour by default.
+* No database changes or migrations.
+
+= 0.2.1 =
+
+* Add a read-only canonical attempt-history PHP API for extensions.
+* Add a generic Dashboard header action hook.
+* Keep storage schema 2 unchanged; no database migration.
+* Update plugin directory description and positioning around guided journeys.
+
+= 0.2.0 =
+
+* Initial public release.
+* Create guided Sprints and ordered Steps using the WordPress block editor.
+* Manage Step order using Sprint Structure.
+* Show Step publication status and prevent unpublished Steps from launching.
+* Run Sprints through the distraction-free Runner.
+* Save and resume logged-in user progress.
+* Use the My Sprints Dashboard for Available, In Progress and Completed Sprints.
+* Save & Exit back to the Dashboard.
+* Restart completed Sprints while retaining previous attempts.
+* Configure Runner branding.
+* Configure a completion message and optional next-action button.
+* Use Sprint and Step durations and featured images.
+* Retain content, settings and progress on deactivation and uninstall.

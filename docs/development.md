@@ -4,8 +4,9 @@ As of 18 November 2026, [WordPress.org](https://wordpress.org/plugins/sprint-eng
 serves Core **0.3.0** with schema **2**. See the [migration guide](migration-0.3.0.md) for
 the breaking Complete Step and Restart request changes and the
 [historical SE-026.1 validation record](validation/se-026-1-release-0.3.0.md).
-The SE-028 after-Step action below is an unreleased source addition; published
-0.3.0 does not include it. A subsequent patch release requires separate authorisation.
+This source prepares Core **0.4.0** for review. It includes the optional Tutorial,
+Participant Accounts and the Runner presentation changes below and retains
+schema **2**. See the [SE-034 release record](validation/se-034-release-0.4.0.md).
 
 Start with the [documentation index](README.md) for architecture and validation
 records. The [contribution guide](../CONTRIBUTING.md) covers focused issues and
@@ -14,7 +15,7 @@ historical package evidence and the WordPress.org SVN manifest.
 
 ## Author a linear Sprint
 
-### Participant Accounts and native registration (SE-031, unreleased)
+### Participant Accounts and native registration (SE-031, Core 0.4.0 candidate)
 
 The merged [discovery](discovery/se-031-participant-registration.md) and
 [security spike](discovery/se-031-1-registration-spike.md) underlie SE-031.2/3.
@@ -68,14 +69,15 @@ WordPress login representation for new account insertion, verification and
 automatic sign-in. Both the literal and native representations must fit 4,096
 bytes. Use native password recovery for affected accounts from older candidates.
 The merged candidate passed the focused native logout and fresh sign-in
-retest, preserving canonical Ready before Start. Hosting and owner
-acceptance remain open.
+retest, preserving canonical Ready before Start. The owner reported acceptance
+of the registration and participant journey on the installed candidate. Live
+hosting and licensed commerce checks remain outside the SE-034 evidence.
 [Installer fix](validation/se-031-4-1-installer-compatibility.md),
 [historical standalone validation](validation/se-031-4-final-technical-acceptance.md),
 [focused password validation](validation/se-031-4-2-password-compatibility.md),
 [merged-candidate validation](validation/se-031-4-complete-technical-acceptance.md).
 
-### Optional Tutorial Sprint (SE-030, unreleased)
+### Optional Tutorial Sprint (SE-030, Core 0.4.0 candidate)
 
 After the first successful site-level installation, administrators get a compact
 notice linking to **Sprints → Welcome**. Choose **Install Tutorial Sprint** or
@@ -600,7 +602,7 @@ Access integrations can supply an `AccessProvider` to `AccessManager` or use
 replacements must be readable PHP files under installed plugin/theme directories.
 See [se-004 validation](validation/se-004.md) for the context/API contract and remaining checks.
 
-### Authored block presentation (SE-029, unreleased)
+### Authored block presentation (SE-029, Core 0.4.0 candidate)
 
 The built-in Runner and administrator Step Preview share scoped H2–H6 defaults
 inside Step and Welcome content. The default sizes descend at mobile and desktop
@@ -617,8 +619,7 @@ Details keeps its native summary/disclosure marker and needs no additional CSS.
 
 Accordion requires WordPress 6.9+; Details requires 6.3+. Core's WordPress 6.0
 minimum is unchanged, and Core does not polyfill blocks absent from WordPress.
-This source change is unreleased, independently of the SE-028 hook below; neither
-is established by an installed plugin reporting version 0.3.0 alone.
+The Core 0.4.0 candidate includes this change and the SE-028 hook below.
 
 For the finite block compatibility matrix, use a fresh disposable loopback
 WordPress install with Twenty Twenty-Five (or Twenty Twenty-Two), the current
@@ -640,7 +641,7 @@ defaults to installed Chrome (`SE_BROWSER_CHANNEL` can override it).
 of Git. See [SE-029 validation](validation/se-029-runner-heading-accordion-styles.md)
 for exact environments, outcomes, limitations and owner staging checks.
 
-### After-Step content action (SE-028, unreleased)
+### After-Step content action (SE-028, Core 0.4.0 candidate)
 
 `do_action( 'sprint_engine/runner_after_step_content', $step_identity )` fires
 exactly once per eligible built-in Runner render, immediately after the Step's
@@ -817,7 +818,9 @@ and extension guidance.
   progress. Final stable confirmation is pending.
   [SE-033 validation](validation/se-033-wordpress-7-2-compatibility.md)
 
-- Release minimums: PHP 8.0+ and WordPress 6.0+, with the repository readme recording Tested up to WordPress 7.1.
+- Release minimums are PHP 8.0+ and WordPress 6.0+. The candidate readme records
+  Tested up to WordPress 7.2 based on [RC4 verification](validation/se-033-wordpress-7-2-compatibility.md).
+  Final stable confirmation remains pending.
   PHP 8 string APIs are used at runtime. See [SE-011 validation](validation/se-011.md) for compatibility
   evidence and target-host checks; metadata alone is not runtime test evidence.
 - Administrators author content using existing `manage_options` capabilities.
@@ -846,9 +849,10 @@ php tests/package.php
 php tests/release.php
 ```
 
-The archive is `dist/sprint-engine.zip`. For Core 0.3.0, compare the extracted
-paths and SHA-256 hashes against the
-[candidate manifest](validation/se-026-1-release-0.3.0.md#runtime-package-manifest).
+The archive is `dist/sprint-engine.zip`. It includes the directory `readme.txt`
+and the separate `changelog.txt` for earlier releases. Compare extracted files
+with the exact committed source. The [SE-034 handoff](validation/se-034-release-0.4.0.md)
+covers the versioned ZIP and the separate WordPress.org listing images.
 The ZIP container hash can change with timestamps or compression. Generated ZIPs,
 dependencies and disposable test installations are ignored and must not be committed.
 
@@ -874,9 +878,10 @@ keeps inactive values. Setup warnings use Gutenberg’s native notice area in
 Sprint/Step editors, with the same capability and policy checks. See
 [navigation, compatibility and test contracts](validation/se-032-settings-organisation.md).
 The [SE-031.4 Core validation](validation/se-031-4-final-technical-acceptance.md)
-records the executed standalone matrix, candidate ZIP and remaining gates.
-Core **0.4.0** release preparation requires separate approval after host,
-security, commerce and owner acceptance.
+records the standalone matrix. The [merged candidate acceptance](validation/se-031-4-complete-technical-acceptance.md),
+[SE-033 RC4 verification](validation/se-033-wordpress-7-2-compatibility.md) and
+[SE-034 release record](validation/se-034-release-0.4.0.md) record the subsequent
+technical evidence and the distinction between release preparation and publication.
 
 The additional `composer test:registration` suites need a correctly configured
 disposable HTTPS native-mysqli site and `proc_open` for independent database

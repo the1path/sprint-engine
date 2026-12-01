@@ -3,7 +3,7 @@
 $root = dirname( __DIR__ );
 $zip = new ZipArchive();
 if ( true !== $zip->open( $root . '/dist/sprint-engine.zip' ) ) { throw new RuntimeException( 'Build the package first.' ); }
-$expected = array( 'sprint-engine.php', 'uninstall.php', 'readme.txt', 'LICENSE' );
+$expected = array( 'sprint-engine.php', 'uninstall.php', 'readme.txt', 'changelog.txt', 'LICENSE' );
 foreach ( array( 'src' => array( 'php' ), 'templates' => array( 'php' ), 'assets' => array( 'css', 'js' ), 'assets/fonts' => array( 'woff2', 'txt' ) ) as $dir => $extensions ) {
     foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root . '/' . $dir, FilesystemIterator::SKIP_DOTS ) ) as $file ) {
         if ( $file->isFile() && in_array( $file->getExtension(), $extensions, true ) ) {

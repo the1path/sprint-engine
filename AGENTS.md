@@ -179,13 +179,11 @@ Deploy to a development or staging WordPress site first and verify the relevant 
 
 ## 15. Current development target
 
-WordPress.org serves Core **0.3.0**, with schema **2** and a source Stable tag of
-**0.3.0**. This version signals the breaking Complete Step and Restart request
-contract described in the [migration guide](docs/migration-0.3.0.md). See the
-[historical candidate validation](docs/validation/se-026-1-release-0.3.0.md).
-SE-028 adds an after-Step presentation action in development source only;
-published 0.3.0 does not include it. A subsequent patch release and publication
-require separate authorisation. See [SE-028 validation](docs/validation/se-028-runner-step-content-hook.md).
+WordPress.org serves Core **0.3.0**. Its breaking Complete Step and Restart
+request contract is described in the [migration guide](docs/migration-0.3.0.md).
+SE-034 prepares Core **0.4.0** with schema **2** for owner review. See the
+[release validation and handoff](docs/validation/se-034-release-0.4.0.md).
+Publication requires separate authorisation.
 
 Work from the current ticket and use the existing implementation and validation
 records to determine what is supported. Version, schema and release changes
