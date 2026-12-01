@@ -83,6 +83,9 @@ version/changelog and final package review. No publication is authorised here.
   experiencing a first three-Step Sprint, with verified native editor navigation,
   portable new-tab links and a tutorial-only celebratory completion. Existing
   installed tutorials retain their copy; use a fresh disposable site for review.
+- SE-030.2 bundles the owner's final saved Tutorial Sprint and all six Steps,
+  including native nested lists and inline formatting. The replacement applies to
+  new explicit installations. See [content fidelity and focused validation](validation/se-030-2-final-tutorial-content.md).
 
 For release preparation, adapt these bullets into `readme.txt` only after release
 approval; retain the public 0.3.0 changelog until then. No schema migration is

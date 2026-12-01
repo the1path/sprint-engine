@@ -6,6 +6,51 @@ const fixture = JSON.parse(fs.readFileSync(process.argv[2], 'utf8').replace(/^\u
 assert(['localhost', '127.0.0.1'].includes(new URL(fixture.home).hostname));
 const output = process.env.SE_BROWSER_OUTPUT || '.tools/se030-browser';
 fs.mkdirSync(output, {recursive: true});
+
+async function checkRenderedContent(page, expected) {
+    const result = await page.locator('.se-runner__content').evaluate((content, html) => {
+        const source = new DOMParser().parseFromString(html, 'text/html').body;
+        const structure = container => Array.from(container.childNodes).flatMap(node => {
+            if (node.nodeType === Node.TEXT_NODE) return node.data.trim() ? [node.data] : [];
+            if (node.nodeType !== Node.ELEMENT_NODE) return [];
+            const attributes = Array.from(node.attributes, attr => [attr.name, attr.value]).sort();
+            return [[node.localName, attributes, structure(node)]];
+        });
+        return {actual: structure(content), expected: structure(source)};
+    }, expected);
+    assert.deepEqual(result.actual, result.expected, 'The Runner renders the saved owner text, element hierarchy and attributes');
+}
+
+async function checkEditorSave(page, postId, expectedTitle) {
+    const inspect = () => page.evaluate(() => {
+        const blocks = wp.data.select('core/block-editor').getBlocks();
+        const valid = items => items.every(block => block.isValid && valid(block.innerBlocks || []));
+        return {valid: valid(blocks), content: wp.blocks.serialize(blocks)};
+    });
+    const ready = id => window.wp?.data?.select('core/editor')?.getCurrentPostId() === id
+        && wp.data.select('core/block-editor').getBlocks().length > 0;
+    await page.waitForFunction(ready, postId);
+    const before = await inspect();
+    assert(before.valid);
+    await page.evaluate(async title => {
+        const editor = wp.data.select('core/editor');
+        if (editor.getEditedPostAttribute('title') !== title) throw new Error('Saved editor title differs from the owner source');
+        wp.data.dispatch('core/editor').editPost({title: `${title} — reviewed`});
+        await wp.data.dispatch('core/editor').savePost();
+        if (editor.isEditedPostDirty()) throw new Error('Native editor save did not finish');
+    }, expectedTitle);
+    await page.reload();
+    await page.waitForFunction(ready, postId);
+    assert.deepEqual(await inspect(), before);
+    assert.equal(await page.getByText('This block contains unexpected or invalid content.').count(), 0);
+    await page.evaluate(async title => {
+        const editor = wp.data.select('core/editor');
+        if (editor.getEditedPostAttribute('title') !== `${title} — reviewed`) throw new Error('Native title change did not persist');
+        wp.data.dispatch('core/editor').editPost({title});
+        await wp.data.dispatch('core/editor').savePost();
+    }, expectedTitle);
+}
+
 (async () => {
     const report = [];
     let runnerUrl, sprintId;
@@ -46,14 +91,19 @@ fs.mkdirSync(output, {recursive: true});
             await page.screenshot({path: `${output}/${name}-editor.png`, fullPage: true});
             await page.goto(runnerUrl);
             assert(await page.getByText('Ready to start', {exact: true}).isVisible());
+            assert(await page.getByRole('heading', {name: fixture.owner.sprint.title, exact: true}).isVisible());
+            await checkRenderedContent(page, fixture.owner.sprint.html);
             await Promise.all([page.waitForNavigation(), page.locator('#se-runner-action').click()]);
             const steps = [];
             for (let step = 1; step <= 6; ++step) {
                 assert(await page.getByText(`Step ${step} of 6`, {exact: true}).isVisible());
                 const content = page.locator('.se-runner__content');
+                const expected = fixture.owner.steps[step - 1];
+                assert.equal(await page.locator('#se-step-title').textContent(), expected.title);
+                await checkRenderedContent(page, expected.html);
                 assert.deepEqual(await content.locator('h3').allTextContents(), ['Your task', 'You’re ready to continue when…']);
                 assert.equal(await content.locator('ol').count(), 1);
-                assert.equal(await content.locator('ol > li').count(), [3, 5, 4, 4, 5, 4][step - 1]);
+                assert.equal(await content.locator('ol > li').count(), [3, 5, 5, 4, 5, 4][step - 1]);
                 assert(await content.locator('p').first().isVisible());
                 assert(await content.locator('h3 + p').isVisible());
                 assert.equal(await content.locator('[style], [class*="has-"]').count(), 0, 'Tutorial must inherit normal Runner branding');
@@ -115,37 +165,21 @@ fs.mkdirSync(output, {recursive: true});
                 await Promise.all([page.waitForNavigation(), page.locator('#se-runner-action').press('Enter')]);
             }
             assert(await page.getByText('Sprint complete', {exact: true}).isVisible());
-            assert(await page.getByText("You've built your first Sprint — congratulations!", {exact:true}).isVisible());
-            assert(await page.getByText('Coming soon: Sprint Engine Pro', {exact:false}).isVisible());
+            const message = page.locator('.se-runner__completion > h2 ~ p:not([role]):not(:has(button, a))');
+            assert.deepEqual(await message.allTextContents(), fixture.owner.completion);
+            assert.equal(await page.locator('.se-runner__completion p a').count(), 0);
             page.once('dialog', dialog => dialog.accept());
             await Promise.all([page.waitForNavigation(), page.locator('#se-runner-action').click()]);
             assert(await page.getByText('Step 1 of 6', {exact: true}).isVisible());
             await page.setViewportSize({width: 1440, height: 1000});
-            for (const stepId of steps) {
-                const editor = new URL(`wp-admin/post.php?post=${stepId}&action=edit`, fixture.home).href;
+            for (const [position, postId] of [sprintId, ...steps].entries()) {
+                const editor = new URL(`wp-admin/post.php?post=${postId}&action=edit`, fixture.home).href;
                 await page.goto(editor);
-                await page.waitForFunction(id => window.wp?.data?.select('core/editor')?.getCurrentPostId() === id && wp.data.select('core/block-editor').getBlocks().length >= 5, stepId);
-                const inspect = () => page.evaluate(() => {
-                    const blocks = wp.data.select('core/block-editor').getBlocks();
-                    const valid = items => items.every(b => b.isValid && valid(b.innerBlocks || []));
-                    return {valid: valid(blocks), types: blocks.map(b => b.name), headings: blocks.filter(b => b.name === 'core/heading').map(b => ({level: b.attributes.level, text: String(b.attributes.content)}))};
-                });
-                const before = await inspect();
-                assert(before.valid);
-                assert.deepEqual(before.types.slice(0, 5), ['core/paragraph', 'core/heading', 'core/list', 'core/heading', 'core/paragraph']);
-                assert.deepEqual(before.headings, [{level: 3, text: 'Your task'}, {level: 3, text: 'You’re ready to continue when…'}]);
-                // Exercise the native editor's save path, then reopen the stored blocks.
-                await page.evaluate(async () => {
-                    const title = wp.data.select('core/editor').getEditedPostAttribute('title');
-                    wp.data.dispatch('core/editor').editPost({title: `${title} — reviewed`});
-                    await wp.data.dispatch('core/editor').savePost();
-                    if (wp.data.select('core/editor').isEditedPostDirty()) throw new Error('Native Step save did not finish');
-                });
-                await page.goto(editor);
-                await page.waitForFunction(id => window.wp?.data?.select('core/editor')?.getCurrentPostId() === id && wp.data.select('core/block-editor').getBlocks().length >= 5, stepId);
-                assert.deepEqual(await inspect(), before);
-                assert.equal(await page.getByText('This block contains unexpected or invalid content.').count(), 0);
-                assert.equal(await page.evaluate(() => wp.data.select('core/notices').getNotices().filter(n => n.id === 'sprint-engine-tutorial-admin-only').length), 0);
+                const expected = position === 0 ? fixture.owner.sprint : fixture.owner.steps[position - 1];
+                await checkEditorSave(page, postId, expected.title);
+                if (position > 0) {
+                    assert.equal(await page.evaluate(() => wp.data.select('core/notices').getNotices().filter(n => n.id === 'sprint-engine-tutorial-admin-only').length), 0);
+                }
             }
 
             const member = await browser.newContext(); await member.addCookies([fixture.member.cookie]);
@@ -154,7 +188,7 @@ fs.mkdirSync(output, {recursive: true});
             assert.equal(await denied.locator('#se-runner-action').count(), 0);
             assert(! (await denied.locator('body').innerText()).includes('Decide what your Sprint will achieve'));
             await denied.goto(new URL('sprint-engine/dashboard/', fixture.home).href);
-            assert.equal(await denied.getByText('Build your first Sprint — Tutorial', {exact: true}).count(), 0);
+            assert.equal(await denied.getByText(fixture.owner.sprint.title, {exact: false}).count(), 0);
             for (const [resource, id, action] of [['sprints', sprintId, 'start'], ['sprints', sprintId, 'restart'], ['steps', steps[0], 'complete']]) {
                 const response = await member.request.post(new URL(`wp-json/sprint-engine/v1/${resource}/${id}/${action}`, fixture.home).href, {headers: {'X-WP-Nonce': fixture.member.nonce}, data: {expected_attempt_id: 1}});
                 assert.equal(response.status(), 403);

@@ -133,7 +133,7 @@ final class Installer {
 				array(
 					'post_type'     => 'sprint_engine_sprint',
 					'post_status'   => 'draft',
-					'post_title'    => __( 'Build your first Sprint — Tutorial', 'sprint-engine' ),
+					'post_title'    => Content::title(),
 					'post_content'  => Content::overview(),
 					'post_password' => '',
 				)

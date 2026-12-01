@@ -1,0 +1,78 @@
+{
+    "sprint": {
+        "title": "Build your first Sprint - Tutorial",
+        "content": "<!-- wp:paragraph -->\n<p>Welcome! In this tutorial you'll turn one simple idea into a working Sprint. You'll plan an outcome, create your Sprint, add three Steps, publish it and experience it yourself.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Keep this tutorial open in one browser tab as you work in the WordPress admin in another. Take your time, your place is saved when you complete each tutorial Step, so you can return later.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><strong>This tutorial is available only to WordPress administrators.</strong> The Sprint you build is your own and uses the usual access settings for your site.</p>\n<!-- /wp:paragraph -->",
+        "excerpt": "",
+        "meta": {
+            "launchable": "1",
+            "estimated_duration_value": "",
+            "estimated_duration_unit": "minutes",
+            "estimated_minutes": null,
+            "completion_message": "You've built your first Sprint — congratulations!\n\nYou started with a goal, turned it into three practical Steps, published your Sprint and experienced the finished journey. Your Sprint is ready for you to keep developing and share with the people it's intended for.\n\nKeep this tutorial as a reference for as long as it helps, or remove it when you're ready.\n\nComing soon: Sprint Engine Pro will add more ways to capture participants' responses, build Workbooks and create richer journeys.",
+            "completion_cta_label": "",
+            "completion_cta_url": ""
+        }
+    },
+    "steps": [
+        {
+            "title": "Decide what your Sprint will achieve",
+            "content": "<!-- wp:paragraph -->\n<p>Every good Sprint leads to a clear outcome. Start by choosing what a participant should be able to achieve or create by completing your Sprint.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Your task</h3>\n<!-- /wp:heading -->\n\n<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Write down the words “By the end of this Sprint, my participant will have…” and finish the sentence. For example, if you're creating an onboarding Sprint for a new member, client or employee: “Everything they need to get started, understand what's expected of them and take their first meaningful action.”<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Break that outcome down into three small, achievable actions. Each action will become a Step in your Sprint. For our onboarding example, these could be: <br><!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><strong>Get to know us</strong> - Discover who we are, what we do and what you can expect.</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><strong>Get set up</strong> - Access the tools, information and resources you need.</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><strong>Take your first action</strong> - Complete a simple task that gets you started.<br><br>Write down a short title for each of your three Steps. Don't worry about creating the content just yet, we'll do that shortly.<br></li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Keep this tutorial open. Select <a href=\"/wp-admin/\" target=\"_blank\" rel=\"noopener noreferrer\">Open WordPress admin (opens in a new tab)</a> to open your site's administration area.</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">You’re ready to continue when…</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>You have one clear outcome and three Step titles, with WordPress admin open in another tab.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p></p>\n<!-- /wp:paragraph -->",
+            "excerpt": "",
+            "meta": {
+                "stage_label": "Plan",
+                "mode": "task",
+                "estimated_minutes": null
+            }
+        },
+        {
+            "title": "Create your Sprint and its Start screen",
+            "content": "<!-- wp:paragraph -->\n<p>Your Start screen introduces your Sprint before someone selects Start Sprint. Let's create it now.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Your task</h3>\n<!-- /wp:heading -->\n\n<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\"><!-- wp:list-item -->\n<li>In your admin tab, go to Sprints → Add New Sprint, or select <a href=\"/wp-admin/post-new.php?post_type=sprint_engine_sprint\" target=\"_blank\" rel=\"noopener noreferrer\">Create a new Sprint (opens in a new tab)</a> here.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Close WordPress's welcome guide if it appears, then give your new Sprint a title. In the main block editor directly beneath the title, write a short introduction: who it's for, what they'll achieve and anything they need to get started. You can add other useful blocks here, such as a video or audio, if they help.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Find the <strong>Meta Boxes</strong> panel below the editor. If it's closed, expand it first. Within the Meta Boxes panel you will see <em>Sprint Setup</em>, <em>Sprint Structure</em> and <em>Runner URL</em>. If you have Sprint Engine Pro installed, you will also see <em>Recommended next Sprint</em>. Look at <em>Sprint Setup</em> to see the Start screen guidance. Then look at <em>Sprint Structure</em>, this is where you'll add a duration (optional), Steps and there is Completion screen area where you'll choose what to show participants at the end of your Sprint. We'll return to those as we build. If a widget is collapsed, expand its heading.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><strong>Optional</strong>: in the editor’s Sprint settings sidebar, select the Set featured image button. A wide image around 1600 × 700px (16:7) is a useful starting point. Keep the important part centred because the image is cropped differently on smaller screens.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><strong>Click on Save draft</strong>. This will enable the Sprint structure area to allow you to add Steps, which we will tackle in the next Step.</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">You’re ready to continue when…</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Your new Sprint is saved as a draft with a title and Start screen introduction.</p>\n<!-- /wp:paragraph -->",
+            "excerpt": "",
+            "meta": {
+                "stage_label": "Build",
+                "mode": "task",
+                "estimated_minutes": null
+            }
+        },
+        {
+            "title": "Add and arrange your three Steps",
+            "content": "<!-- wp:paragraph -->\n<p>Your Sprint needs a clear path. The order you choose here is the order participants will follow.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Your task</h3>\n<!-- /wp:heading -->\n\n<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Your <em>Sprint Structure</em> builder should now be available, if not then remember to save your Sprint as a draft to unlock this area.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Next to <em>New Step title</em>, enter the first title you planned and select <em>Add Step</em>. Repeat for the other two titles. You now have three draft Steps attached to your Sprint.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>If needed, drag the Steps into the order you want.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Click on <strong>Save order</strong>.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Select Edit beside your first Step. You'll need this screen for the next Step.</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">You’re ready to continue when…</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Your three draft Steps appear in the right order, you've saved the order and you're looking at the editor for Step 1.</p>\n<!-- /wp:paragraph -->",
+            "excerpt": "",
+            "meta": {
+                "stage_label": "Build",
+                "mode": "task",
+                "estimated_minutes": null
+            }
+        },
+        {
+            "title": "Write and publish your Steps",
+            "content": "<!-- wp:paragraph -->\n<p>You're now editing the first Step. Each Step should be a logical progression that contributes to the overall completion of the Sprint's outcome.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Your task</h3>\n<!-- /wp:heading -->\n\n<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Under your Step title, write a short explanation of what to do. Use headings, lists, video, audio etc if helpful, and finish with a clear description of what “done” looks like. Use the three actions you planned in Step 1.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Below the editor, in Meta Boxes, find <em>Step mode</em>. Choose Task when the Step asks someone to take action, or Content when it's mainly something to read. Stage label and Estimated minutes are optional.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>When the first Step is ready, <strong>click on Publish</strong> and confirm if prompted. Then select ← Back to Sprint to return to your main Sprint editor.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Open the next Step from Sprint structure. Write and publish it too, then repeat for the final Step.</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">You’re ready to continue when…</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>All three Steps contain useful instructions and have been published.</p>\n<!-- /wp:paragraph -->",
+            "excerpt": "",
+            "meta": {
+                "stage_label": "Author",
+                "mode": "task",
+                "estimated_minutes": null
+            }
+        },
+        {
+            "title": "Finish the setup and launch your Sprint",
+            "content": "<!-- wp:paragraph -->\n<p>Your Steps are ready. Now choose what participants see at the end and make your Sprint available to run.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Your task</h3>\n<!-- /wp:heading -->\n\n<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Return to your Sprint editor. In <em>Sprint Structure</em>, check that all three Steps show as published and appear in the order you want.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Find <em>Completion screen</em> within <em>Sprint structure</em>. Write a short Completion message that recognises what someone has achieved - for example: “You now have everything you need to get started and take <em>XYZ </em>action!”<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>If you'd like to offer a next action, add both a <em>CTA button</em> label and a <em>CTA URL</em>. For example, link to a next step on your website or another helpful page. This button is optional; leave both fields blank if you don't need it.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Check/Select <em>Launchable</em> in the <em>Sprint structure</em> widget. Then <strong>Publish </strong>your Sprint, confirming if prompted. If WordPress shows a warning, follow the message and save again once it's resolved.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>After publishing, reload/refresh the editor. In <em>Runner URL</em>, review the automatically generated link. You can change the slug if you'd like a different address - save and reload to update the link. When everything is ready, the <em>View Runner</em> button will be available.</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">You’re ready to continue when…</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Your Sprint is Published and Launchable, and you can select View Runner.</p>\n<!-- /wp:paragraph -->",
+            "excerpt": "",
+            "meta": {
+                "stage_label": "Prepare",
+                "mode": "task",
+                "estimated_minutes": null
+            }
+        },
+        {
+            "title": "Experience the Sprint you've built",
+            "content": "<!-- wp:paragraph -->\n<p>You've built your first Sprint, woohoo! Now go through it yourself and see how your content guides someone from beginning to end.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Your task</h3>\n<!-- /wp:heading -->\n\n<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\"><!-- wp:list-item -->\n<li>From your Sprint editor, select <em>View Runner</em>. The Runner is the focused, step-by-step experience people use to follow your Sprint. Read the Start screen you created and select <strong>Start Sprint</strong>.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Follow the instructions in your first Step. When you're done, select Complete &amp; Continue. Continue through the other Steps in the same way.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>If you need to stop partway through, select <strong>Save &amp; Exit</strong> at the top of the Runner. You can return through the same Runner URL or <a href=\"/sprint-engine/dashboard/\" target=\"_blank\" rel=\"noopener noreferrer\">My Sprints (opens in a new tab)</a> and carry on where you stopped.<br></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Complete your last Step and read the Completion screen you created. If there's anything you'd like to improve, you can edit your Sprint and add your improvements.</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">You’re ready to continue when…</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>You've run all the way through the Sprint you created and reached its completion screen. Select Complete Sprint on this tutorial Step to finish the tutorial too.</p>\n<!-- /wp:paragraph -->",
+            "excerpt": "",
+            "meta": {
+                "stage_label": "Experience",
+                "mode": "task",
+                "estimated_minutes": null
+            }
+        }
+    ]
+}

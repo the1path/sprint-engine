@@ -130,31 +130,24 @@ tutorial_check( is_int( $tutorial_id ) && $tutorial_id === $tutorial_ids[1] && $
 tutorial_check( $tutorial_id === ( new Installer() )->install() && 7 === count( tutorial_posts() ), 'Refresh, repeat click and retry reuse the same tutorial unchanged.' );
 tutorial_check( '' === Availability::reason( get_post( $tutorial_id ) ) && Marker::canonical( $tutorial_id ) && StructureManager::is_linear( $tutorial_id ), 'Tutorial is published, passwordless, Launchable and structurally ready.' );
 $steps = Meta::steps( $tutorial_id );
-$task_counts = array( 3, 5, 4, 4, 5, 4 );
-$journey_instructions = array(
-	array( 'Write down', 'three small actions', 'Open WordPress admin' ),
-	array( 'Start screen', 'directly beneath the title', 'Meta Boxes', 'Sprint setup', 'Set featured image', '1600 × 700', 'Save draft', 'Runner URL' ),
-	array( 'New Step title', 'Add Step', 'Save order', 'first Step', 'Leave its editor open' ),
-	array( 'Step mode', 'Task', 'Content', 'Publish', '← Back to Sprint', 'next Step', 'final Step' ),
-	array( 'Completion screen', 'Completion message', 'CTA button label', 'CTA URL', 'Launchable', 'Publish', 'Slug', 'save and reload', 'View Runner' ),
-	array( 'focused, step-by-step experience', 'Start Sprint', 'Complete &amp; Continue', 'Save &amp; Exit', 'My Sprints', 'Completion screen', 'Complete Sprint' ),
-);
-foreach ( $steps as $index => $step ) {
-	$definition = Content::steps()[$index];
-	$blocks = array_values( array_filter( parse_blocks( $step->post_content ), static function ( $block ) { return null !== $block['blockName']; } ) );
-	$expected = array( 'core/paragraph', 'core/heading', 'core/list', 'core/heading', 'core/paragraph' );
-	tutorial_check( 'publish' === $step->post_status && '' === $step->post_password && $definition['body'] === $step->post_content && $expected === array_column( $blocks, 'blockName' ), 'Step ' . ( $index + 1 ) . ' uses the published native purpose/task/outcome structure.' );
-	$headings = array( $blocks[1], $blocks[3] );
-	tutorial_check( array( 3, 3 ) === array_column( array_column( $headings, 'attrs' ), 'level' ) && 'Your task' === wp_strip_all_tags( $headings[0]['innerHTML'] ) && 'You’re ready to continue when…' === wp_strip_all_tags( $headings[1]['innerHTML'] ) && '' !== trim( wp_strip_all_tags( $blocks[0]['innerHTML'] ) ) && '' !== trim( wp_strip_all_tags( $blocks[4]['innerHTML'] ) ), 'Step headings sit below the Runner Step title and separate a real purpose, task and readiness outcome.' );
-	$task_list = $blocks[2];
-	$child_types = array_values( array_unique( array_column( $task_list['innerBlocks'], 'blockName' ) ) );
-	tutorial_check( true === $task_list['attrs']['ordered'] && ( array() === $child_types || array( 'core/list-item' ) === $child_types ) && $task_counts[$index] === substr_count( render_block( $task_list ), '<li>' ), 'Task instructions form the approved numbered native List, compatible with inline and child List items.' );
-	foreach ( $journey_instructions[$index] as $instruction ) {
-		tutorial_check( str_contains( $step->post_content, $instruction ), 'Step ' . ( $index + 1 ) . ' preserves the author action: ' . $instruction );
-	}
-	tutorial_check( ! preg_match( '/\b(?:members?|quick add|next-Step links|IDs|Task mode|separate|in your notes|test member|restart|QA|Workspace|Workbook)\b/i', wp_strip_all_tags( $step->post_content ) ), 'Tutorial teaching stays with the first-build journey and actual control labels.' );
+require __DIR__ . '/../fixtures/tutorial-owner.php';
+$owner = tutorial_owner_source();
+$tutorial = get_post( $tutorial_id );
+tutorial_check( $owner['sprint']['title'] === $tutorial->post_title && $owner['sprint']['content'] === $tutorial->post_content && $owner['sprint']['excerpt'] === $tutorial->post_excerpt, 'Installed Sprint preserves the saved title, introduction blocks and excerpt.' );
+foreach ( $owner['sprint']['meta'] as $field => $value ) {
+	tutorial_check( (string) $value === (string) get_post_meta( $tutorial_id, '_sprint_engine_' . $field, true ), 'Installed Sprint preserves owner metadata: ' . $field );
 }
-tutorial_check( Content::completion() === get_post_meta( $tutorial_id, '_sprint_engine_completion_message', true ) && 3 === substr_count( Content::completion(), "\n\n" ) && false === strpos( Content::completion(), '<' ) && str_contains( Content::completion(), 'Coming soon: Sprint Engine Pro' ) && '' === get_post_meta( $tutorial_id, '_sprint_engine_completion_cta_url', true ), 'Tutorial-only completion celebrates the finished Sprint and stores the modest Coming Soon note as plain paragraphs without a promotional link.' );
+tutorial_check( array() === Meta::sprint_duration( $tutorial_id ) && ! get_post_thumbnail_id( $tutorial_id ), 'No duration or featured media is added.' );
+foreach ( $steps as $index => $step ) {
+	$expected = $owner['steps'][ $index ];
+	$label = 'Step ' . ( $index + 1 );
+	tutorial_check( 'publish' === $step->post_status && '' === $step->post_password && $tutorial_id === (int) get_post_meta( $step->ID, '_sprint_engine_sprint_id', true ) && $index + 1 === (int) get_post_meta( $step->ID, '_sprint_engine_position', true ), $label . ' is published and belongs to the Sprint in the saved position.' );
+	tutorial_check( $expected['title'] === $step->post_title && $expected['content'] === $step->post_content && $expected['excerpt'] === $step->post_excerpt, $label . ' preserves the saved title, full block hierarchy and inline formatting.' );
+	foreach ( $expected['meta'] as $field => $value ) {
+		tutorial_check( (string) $value === (string) get_post_meta( $step->ID, '_sprint_engine_' . $field, true ), $label . ' preserves owner metadata: ' . $field );
+	}
+	tutorial_check( ! get_post_thumbnail_id( $step->ID ), $label . ' has no featured media.' );
+}
 
 // The saved links follow WordPress's installed admin path, independently of home.
 $site_path = static function ( $url, $path ) { return 'https://portable.invalid/wordpress/' . ltrim( $path, '/' ); };
