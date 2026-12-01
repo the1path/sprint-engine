@@ -45,8 +45,8 @@ Install the released plugin from the
 for **Sprint Engine** in **Plugins → Add New** in your WordPress administration area.
 Activate it, then open **Sprints** to create your first journey.
 
-Core **0.3.0** requires WordPress **6.0+** and PHP **8.0+**.
-WordPress.org serves **0.3.0**. Custom Complete Step and Restart integrations
+WordPress.org serves Core **0.3.0**. The **0.4.0** candidate retains the WordPress
+**6.0+** and PHP **8.0+** minimums. Custom Complete Step and Restart integrations
 need the [0.3.0 migration guide](docs/migration-0.3.0.md). Participants need a
 WordPress account; the Runner requires pretty permalinks and JavaScript for progress
 actions. Publish every Step, save the order, then publish and mark the Sprint
