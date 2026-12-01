@@ -811,6 +811,12 @@ and extension guidance.
 
 ## Compatibility decisions and limitations
 
+- Focused compatibility testing of the approved Core candidate covered
+  WordPress 7.2-RC4 on PHP 8.3.36 and MariaDB 10.11.11. The record covers fresh
+  install, Gutenberg/media, registration and an in-place upgrade with existing
+  progress. Final stable confirmation is pending.
+  [SE-033 validation](validation/se-033-wordpress-7-2-compatibility.md)
+
 - Release minimums: PHP 8.0+ and WordPress 6.0+, with the repository readme recording Tested up to WordPress 7.1.
   PHP 8 string APIs are used at runtime. See [SE-011 validation](validation/se-011.md) for compatibility
   evidence and target-host checks; metadata alone is not runtime test evidence.
