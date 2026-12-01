@@ -8,6 +8,18 @@ set_site_transient( 'update_core', (object) array( 'last_checked' => time(), 've
 set_site_transient( 'update_plugins', (object) array( 'last_checked' => time(), 'checked' => array(), 'response' => array(), 'no_update' => array() ) );
 set_site_transient( 'update_themes', (object) array( 'last_checked' => time(), 'checked' => array(), 'response' => array(), 'no_update' => array() ) );
 $manifest = array( 'home' => home_url( '/' ), 'settings' => admin_url( 'edit.php?post_type=sprint_engine_sprint&page=sprint-engine-settings' ), 'welcome' => admin_url( 'edit.php?post_type=sprint_engine_sprint&page=sprint-engine-welcome' ), 'admins' => array(), 'wordpress' => get_bloginfo( 'version' ) );
+require __DIR__ . '/../fixtures/tutorial-owner.php';
+$owner = tutorial_owner_source();
+$manifest['owner'] = array(
+	'sprint' => array( 'title' => $owner['sprint']['title'], 'html' => apply_filters( 'the_content', $owner['sprint']['content'] ) ),
+	'steps' => array_map(
+		static function ( $step ) {
+			return array( 'title' => $step['title'], 'html' => apply_filters( 'the_content', $step['content'] ) );
+		},
+		$owner['steps']
+	),
+	'completion' => explode( "\n\n", $owner['sprint']['meta']['completion_message'] ),
+);
 foreach ( array( 'administrator', 'administrator', 'administrator', 'subscriber' ) as $index => $role ) {
 	$user = wp_insert_user( array( 'user_login' => 'se030-browser-' . wp_generate_password( 10, false ), 'user_pass' => wp_generate_password(), 'role' => $role ) );
 	wp_set_current_user( $user );
